@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ИПР — Индивидуальный план развития</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #FFDD2D;
+  --yellow-light: #FFF6CC;
+  --yellow-soft: #FFFBE6;
+  --gray-dark: #333333;
+  --gray-medium: #5A5A5A;
+  --gray-light: #F5F5F5;
+  --accent-blue: #E8F4FD;
+  --accent-blue-border: #B8DCF0;
+  --accent-green: #E8F8E8;
+  --accent-green-border: #A8D8A8;
+  --accent-orange: #FFF3E0;
+  --accent-orange-border: #FFD0A0;
+  --accent-red: #FFF0F0;
+  --accent-red-border: #FFB8B8;
+  --accent-purple: #F3EEFF;
+  --accent-purple-border: #D4C4F0;
+  --accent-teal: #E6F7F7;
+  --accent-teal-border: #A0D8D8;
+  --white: #FFFFFF;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-hover: 0 4px 20px rgba(0,0,0,0.1);
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #FAFAFA 0%, #F0F0F0 100%);
+  color: var(--gray-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header-wrap { max-width: 900px; margin: 36px auto 0; padding: 0 20px; }
+.header {
+  background: var(--yellow); border-radius: 18px; padding: 20px 32px;
+  display: flex; align-items: center; height: 80px;
+  box-shadow: 0 4px 20px rgba(255,221,45,0.35);
+}
+.header-left { flex: 1; }
+.header-divider { width: 1px; height: 40px; background: rgba(0,0,0,0.15); margin: 0 32px; flex-shrink: 0; }
+.header-right { text-align: right; }
+.header .sector-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--gray-medium); margin-bottom: 2px; }
+.header h1 { font-size: 22px; font-weight: 800; color: var(--gray-dark); letter-spacing: -0.5px; }
+.header .right-title { font-size: 16px; font-weight: 800; color: var(--gray-dark); letter-spacing: -0.3px; }
+
+/* ── NAV ── */
+.nav-wrap { max-width: 900px; margin: 10px auto 0; padding: 0 20px; position: sticky; top: 12px; z-index: 99; }
+.nav { background: var(--white); border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+.nav-scroll { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; }
+.nav-btn {
+  padding: 7px 15px; border: none; border-radius: 10px; background: transparent;
+  font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700;
+  color: var(--gray-medium); cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all 0.2s ease;
+}
+.nav-btn:hover { background: var(--gray-light); color: var(--gray-dark); }
+.nav-btn.active { background: var(--yellow); color: var(--gray-dark); }
+.nav-home {
+  color: var(--gray-dark);
+  text-decoration: none;
+}
+.nav-sep {
+  width: 1px;
+  background: #E0E0E0;
+  margin: 4px 2px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+/* ── CONTAINER ── */
+.container { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; }
+.section { display: none; animation: fadeIn 0.35s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── SECTION TITLE ── */
+.section-title { font-size: 22px; font-weight: 800; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid var(--yellow); display: inline-block; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--white); border-radius: var(--radius); padding: 20px 22px;
+  margin-bottom: 16px; box-shadow: var(--shadow); border-left: 4px solid var(--yellow);
+  transition: box-shadow 0.25s ease;
+}
+.card:hover { box-shadow: var(--shadow-hover); }
+.card-title { font-size: 15px; font-weight: 800; color: var(--gray-dark); margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px; }
+.card-title .emoji { flex-shrink: 0; font-size: 18px; }
+
+/* ── БЛОКИ ── */
+.tip { background: var(--accent-green); border: 1px solid var(--accent-green-border); border-radius: 10px; padding: 12px 16px; margin: 10px 0; font-size: 13px; color: #3A7A3A; line-height: 1.7; }
+.note { background: var(--accent-orange); border: 1px solid var(--accent-orange-border); border-radius: 10px; padding: 12px 16px; margin: 10px 0; font-size: 13px; color: #8B6914; line-height: 1.7; }
+.info { background: var(--accent-blue); border: 1px solid var(--accent-blue-border); border-radius: 10px; padding: 12px 16px; margin: 10px 0; font-size: 13px; color: #2B6190; line-height: 1.7; }
+.rule-block { background: var(--yellow-soft); border: 2px solid var(--yellow); border-radius: 10px; padding: 16px 18px; margin: 16px 0; font-size: 13.5px; line-height: 1.8; }
+.rule-block strong { color: var(--gray-dark); }
+.teal-block { background: var(--accent-teal); border: 1px solid var(--accent-teal-border); border-radius: 10px; padding: 12px 16px; margin: 10px 0; font-size: 13px; color: #2B6B6B; line-height: 1.7; }
+
+/* ── ШАГИ ── */
+.steps { list-style: none; padding: 0; margin: 12px 0; counter-reset: step; }
+.steps li {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 10px 0; border-bottom: 1px solid #F0F0F0; font-size: 13px; line-height: 1.6;
+  counter-increment: step;
+}
+.steps li:last-child { border-bottom: none; }
+.steps li::before {
+  content: counter(step);
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 26px; height: 26px;
+  background: var(--yellow); color: var(--gray-dark);
+  border-radius: 50%; font-size: 12px; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+}
+
+/* ── ФЛОУ ── */
+.flow { display: flex; align-items: stretch; gap: 0; margin: 14px 0; flex-wrap: wrap; }
+.flow-step {
+  flex: 1; min-width: 120px;
+  background: var(--white); border-radius: 10px; padding: 12px 14px;
+  box-shadow: var(--shadow); text-align: center; position: relative;
+  border-top: 3px solid var(--yellow); font-size: 12px; font-weight: 700; color: var(--gray-dark);
+  line-height: 1.4;
+}
+.flow-step .fs-emoji { font-size: 20px; display: block; margin-bottom: 6px; }
+.flow-arrow {
+  display: flex; align-items: center; padding: 0 6px;
+  color: var(--gray-medium); font-size: 18px; font-weight: 800; flex-shrink: 0;
+}
+
+/* ── ДЕЙСТВИЯ ── */
+.action-list { list-style: none; padding: 0; margin: 10px 0; }
+.action-list li {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 0; border-bottom: 1px solid #F0F0F0; font-size: 13px; line-height: 1.6;
+}
+.action-list li:last-child { border-bottom: none; }
+.action-list li .bolt { color: #F0A000; font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+/* ── ПИСЬМО-ПРИМЕР ── */
+.email-mock {
+  background: #FAFAFA; border: 1px solid #E0E0E0; border-radius: 10px;
+  padding: 14px 18px; margin: 12px 0; font-size: 12.5px; line-height: 1.8;
+}
+.email-mock .em-header { font-weight: 800; color: var(--gray-dark); font-size: 13px; margin-bottom: 8px; }
+.email-mock .em-row { display: flex; gap: 8px; }
+.email-mock .em-label { color: var(--gray-medium); font-weight: 700; min-width: 60px; }
+.email-mock .em-val { color: var(--gray-dark); }
+.email-mock .em-subject {
+  margin-top: 8px; background: var(--yellow-light); border-radius: 6px;
+  padding: 6px 10px; font-family: 'Fira Code', monospace; font-size: 12px; color: #7A6000;
+}
+
+/* ── SUB-TITLE ── */
+.sub-title { font-size: 16px; font-weight: 800; margin: 22px 0 12px; color: var(--gray-medium); display: flex; align-items: center; gap: 8px; }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: #E8E8E8; margin: 20px 0; }
+
+@media (max-width: 600px) {
+  .header h1 { font-size: 18px; }
+  .card { padding: 16px; }
+  .flow { flex-direction: column; }
+  .flow-arrow { transform: rotate(90deg); align-self: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="header-wrap">
+  <div class="header">
+    <div class="header-left">
+      <div class="sector-label">Сектор обслуживания</div>
+      <h1>Команда Лизы Ивановой</h1>
+    </div>
+    <div class="header-divider"></div>
+    <div class="header-right">
+      <div class="sector-label">Т-Возврат</div>
+      <div class="right-title">🌱 ИПР</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav" id="nav">
+    <div class="nav-scroll">
+      <a href="index.html" class="nav-btn nav-home">🏠 Главная</a>
+      <span class="nav-sep"></span>
+      <button class="nav-btn active" data-section="about">📋 Что такое ИПР</button>
+      <button class="nav-btn" data-section="jira">⚡ Работа в Jira</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ============ ЧТО ТАКОЕ ИПР ============ -->
+  <div class="section active" id="about">
+    <div class="section-title">📋 Что такое ИПР</div>
+
+    <div class="rule-block">
+      <strong>🌱 ИПР (Индивидуальный план развития)</strong> — это не просто задача в системе. Это <strong>персональный маршрут роста</strong> каждого сотрудника.
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🔍</span> Что такое зона роста</div>
+      <p style="font-size:13px; color:var(--gray-medium); margin-bottom:12px;">Каждая зона роста — это отклонение от нормы по конкретному показателю:</p>
+      <div class="teal-block">
+        📊 Высокий % ошибок при обработке обращений → влияет на <strong>метрику качества (средний балл)</strong>
+      </div>
+      <div class="teal-block">
+        ⏱️ Медленная работа → падает <strong>эффективность (ДТК — доля таргетных коммуникаций)</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🎯</span> Что даёт ИПР</div>
+      <ol class="steps">
+        <li>Сразу выбрать <strong>западающую метрику</strong></li>
+        <li>Указать <strong>текущее значение</strong> по этой метрике</li>
+        <li>Назначить развитие, которое поможет улучшить метрику — на основе предложенных инструментов или собственного опыта</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🤝</span> Как проходит постановка ИПР</div>
+      <div class="flow">
+        <div class="flow-step"><span class="fs-emoji">👥</span>Встреча с РГ</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="fs-emoji">🗣️</span>Обсуждение причин, целей, инструментов и контрольных точек</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="fs-emoji">💻</span>Работа по ИПР ведётся в Jira</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="fs-emoji">✅</span>Итоговая встреча и подведение результатов</div>
+      </div>
+      <div class="info" style="margin-top:12px;">💡 Jira — рабочее пространство, которое работает <strong>только с удалёнки</strong>. Здесь задача становится видимой и управляемой.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🔄</span> Что происходит в Jira</div>
+      <ol class="steps">
+        <li>Руководитель <strong>создаёт задачу</strong> и назначает тебе — с описанием проблемы, целевым действием и сроком ИПР</li>
+        <li>Ты получаешь <strong>уведомление на почту</strong></li>
+        <li>Выполняешь работу, <strong>консультируешься с руководителем</strong>, загружаешь результаты (если нужно)</li>
+        <li>Задача <strong>закрывается</strong> после подтверждения выполнения</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ============ РАБОТА В JIRA ============ -->
+  <div class="section" id="jira">
+    <div class="section-title">⚡ Работа в Jira — что делать</div>
+
+    <div class="sub-title">📧 Уведомление на почте</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">✉️</span> Как выглядит письмо от Jira</div>
+      <p style="font-size:13px; color:var(--gray-medium); margin-bottom:10px;">После создания задачи ты получишь письмо такого вида:</p>
+      <div class="email-mock">
+        <div class="em-header">📬 Входящее письмо</div>
+        <div class="em-row"><span class="em-label">От кого:</span><span class="em-val">jira2</span></div>
+        <div class="em-row"><span class="em-label">Кому:</span><span class="em-val">твоя почта</span></div>
+        <div class="em-subject">[JIRA2] (IPR-6) ИПР TQM m.shchukina  02-26 – 02-26</div>
+        <div style="margin-top:8px; font-size:12px; color:var(--gray-medium);">
+          Структура темы: <strong>[JIRA2]</strong> (номер задачи) ИПР <strong>тип_метрики</strong> логин <strong>период_начало – период_конец</strong>
+        </div>
+      </div>
+      <div class="note">📌 Pavel Pazin создал(а) запрос. Задача появляется в разделе <strong>IPR_RG / IPR-6</strong>.</div>
+    </div>
+
+    <div class="sub-title">⚡ Твои обязательные действия</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">📋</span> После получения задачи — сделай сразу</div>
+      <ul class="action-list">
+        <li>
+          <span class="bolt">⚡</span>
+          <span>Переведи задачу в статус <strong>"In Progress"</strong> и напиши комментарий о том, что ты ознакомлен с требованиями и готов к работе над ними</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">📝</span> В процессе работы</div>
+      <ul class="action-list">
+        <li>
+          <span class="bolt">⚡</span>
+          <span>Итоги по заданиям, которые даются тебе в рамках ИПР, вноси <strong>в комментарии</strong> задачи — в указанные сроки от РГ</span>
+        </li>
+        <li>
+          <span class="bolt">⚡</span>
+          <span>После каждой <strong>общей или индивидуальной встречи с РГ</strong> отписывайся в задаче Jira: что нового узнал, что полезного вынес для себя, что берёшь в работу и т.п.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🏁</span> Завершение ИПР</div>
+      <div class="tip">✅ В конце срока ИПР руководитель встречается с тобой, обсуждает результат и подводит итоги.</div>
+    </div>
+
+    <div class="rule-block">
+      <strong>Коротко: что делать в Jira</strong><br>
+      1. Получил задачу → переводи в <strong>In Progress</strong> + пиши комментарий об ознакомлении<br>
+      2. Выполняешь задания → вносишь <strong>итоги в комментарии</strong> в срок<br>
+      3. После встреч с РГ → <strong>отписываешься</strong>: что узнал, что берёшь в работу<br>
+      4. Конец срока → встреча с РГ, <strong>итоги</strong>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(btn.dataset.section).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>

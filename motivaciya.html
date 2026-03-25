@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мотивация</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #FFDD2D;
+  --yellow-light: #FFF6CC;
+  --yellow-soft: #FFFBE6;
+  --gray-dark: #333333;
+  --gray-medium: #5A5A5A;
+  --gray-light: #F5F5F5;
+  --accent-blue: #E8F4FD;
+  --accent-blue-border: #B8DCF0;
+  --accent-green: #E8F8E8;
+  --accent-green-border: #A8D8A8;
+  --accent-orange: #FFF3E0;
+  --accent-orange-border: #FFD0A0;
+  --accent-red: #FFF0F0;
+  --accent-red-border: #FFB8B8;
+  --accent-purple: #F3EEFF;
+  --accent-purple-border: #D4C4F0;
+  --accent-teal: #E6F7F7;
+  --accent-teal-border: #A0D8D8;
+  --white: #FFFFFF;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-hover: 0 4px 20px rgba(0,0,0,0.1);
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #FAFAFA 0%, #F0F0F0 100%);
+  color: var(--gray-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header-wrap { max-width: 900px; margin: 36px auto 0; padding: 0 20px; }
+.header {
+  background: var(--yellow); border-radius: 18px; padding: 20px 32px;
+  display: flex; align-items: center; height: 80px;
+  box-shadow: 0 4px 20px rgba(255,221,45,0.35);
+}
+.header-left { flex: 1; }
+.header-divider { width: 1px; height: 40px; background: rgba(0,0,0,0.15); margin: 0 32px; flex-shrink: 0; }
+.header-right { text-align: right; }
+.header .sector-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--gray-medium); margin-bottom: 2px; }
+.header h1 { font-size: 22px; font-weight: 800; color: var(--gray-dark); letter-spacing: -0.5px; }
+.header .right-title { font-size: 16px; font-weight: 800; color: var(--gray-dark); letter-spacing: -0.3px; }
+
+/* ── NAV ── */
+.nav-wrap { max-width: 900px; margin: 10px auto 0; padding: 0 20px; position: sticky; top: 12px; z-index: 99; }
+.nav { background: var(--white); border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+.nav-scroll { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; }
+.nav-btn {
+  padding: 7px 15px; border: none; border-radius: 10px; background: transparent;
+  font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700; color: var(--gray-medium);
+  cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all 0.2s ease;
+}
+.nav-btn:hover { background: var(--gray-light); color: var(--gray-dark); }
+.nav-btn.active { background: var(--yellow); color: var(--gray-dark); }
+.nav-home {
+  color: var(--gray-dark);
+  text-decoration: none;
+}
+.nav-sep {
+  width: 1px;
+  background: #E0E0E0;
+  margin: 4px 2px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+/* ── CONTAINER ── */
+.container { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; }
+.section { display: none; animation: fadeIn 0.35s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── SECTION TITLE ── */
+.section-title { font-size: 22px; font-weight: 800; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid var(--yellow); display: inline-block; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--white); border-radius: var(--radius); padding: 20px 22px;
+  margin-bottom: 16px; box-shadow: var(--shadow); border-left: 4px solid var(--yellow);
+  transition: box-shadow 0.25s ease;
+}
+.card:hover { box-shadow: var(--shadow-hover); }
+.card-title { font-size: 15px; font-weight: 800; color: var(--gray-dark); margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px; }
+.card-title .emoji { flex-shrink: 0; font-size: 18px; }
+
+/* ── БЛОКИ ── */
+.tip { background: var(--accent-green); border: 1px solid var(--accent-green-border); border-radius: 10px; padding: 12px 16px; margin: 10px 0; font-size: 13px; color: #3A7A3A; line-height: 1.7; }
+.note { background: var(--accent-orange); border: 1px solid var(--accent-orange-border); border-radius: 10px; padding: 12px 16px; margin: 10px 0; font-size: 13px; color: #8B6914; line-height: 1.7; }
+.info { background: var(--accent-blue); border: 1px solid var(--accent-blue-border); border-radius: 10px; padding: 12px 16px; margin: 10px 0; font-size: 13px; color: #2B6190; line-height: 1.7; }
+.warning { background: var(--accent-red); border: 1px solid var(--accent-red-border); border-radius: 10px; padding: 12px 16px; margin: 10px 0; font-size: 13px; font-weight: 700; color: #C04040; line-height: 1.7; }
+.rule-block { background: var(--yellow-soft); border: 2px solid var(--yellow); border-radius: 10px; padding: 16px 18px; margin: 16px 0; font-size: 13.5px; line-height: 1.8; }
+.rule-block strong { color: var(--gray-dark); }
+.teal-block { background: var(--accent-teal); border: 1px solid var(--accent-teal-border); border-radius: 10px; padding: 12px 16px; margin: 10px 0; font-size: 13px; color: #2B6B6B; line-height: 1.7; }
+
+/* ── КОЭФФИЦИЕНТНАЯ ТАБЛИЦА ── */
+.coef-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.coef-table th {
+  background: var(--gray-dark); color: #FFF; font-weight: 700; font-size: 12px;
+  padding: 9px 14px; text-align: left; letter-spacing: 0.3px;
+}
+.coef-table th:last-child { text-align: center; }
+.coef-table td { padding: 8px 14px; border-bottom: 1px solid #F0F0F0; }
+.coef-table td:last-child { text-align: center; font-family: 'Fira Code', monospace; font-weight: 700; font-size: 14px; }
+.coef-table tr:last-child td { border-bottom: none; }
+.coef-table tr:hover td { background: #FAFAFA; }
+
+/* цвета коэффициентов */
+.k-zero   { color: #C04040; }
+.k-low    { color: #B06000; }
+.k-mid    { color: #7A7A00; }
+.k-ok     { color: #2A7A2A; }
+.k-great  { color: #007070; }
+.k-one    { color: #2A7A2A; }
+.k-neg    { color: #C04040; } /* вычет */
+
+/* ── ПОВЫШЕНИЯ ── */
+.promo-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12.5px; }
+.promo-table th { background: var(--gray-dark); color: #FFF; font-weight: 700; font-size: 11.5px; padding: 9px 12px; text-align: center; letter-spacing: 0.3px; }
+.promo-table td { padding: 9px 12px; border-bottom: 1px solid #F0F0F0; vertical-align: top; text-align: center; }
+.promo-table td:first-child { text-align: left; font-weight: 800; }
+.promo-table tr:last-child td { border-bottom: none; }
+.promo-table tr:hover td { background: #FAFAFA; }
+.promo-table .pos-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 8px;
+  font-size: 12px; font-weight: 700; background: var(--yellow-light); color: #7A6000;
+}
+
+/* ── ДВУХ-КОЛОНКА ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+
+/* ── ВЕС БЛОК ── */
+.weight-row { display: flex; gap: 12px; margin: 12px 0; }
+.weight-block {
+  flex: 1; background: var(--white); border-radius: 12px; padding: 16px 18px;
+  box-shadow: var(--shadow); text-align: center; border-top: 4px solid var(--yellow);
+}
+.weight-block .pct { font-size: 32px; font-weight: 800; color: var(--gray-dark); line-height: 1; }
+.weight-block .label { font-size: 13px; font-weight: 700; color: var(--gray-medium); margin-top: 6px; }
+.weight-block .sublabel { font-size: 11.5px; color: var(--gray-medium); margin-top: 3px; }
+
+/* ── МЕТРИКА БЛОК ── */
+.metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.metric-item {
+  background: var(--gray-light); border-radius: 10px; padding: 12px 14px;
+  border-left: 3px solid var(--yellow);
+}
+.metric-item .m-name { font-size: 13px; font-weight: 800; color: var(--gray-dark); margin-bottom: 4px; }
+.metric-item .m-desc { font-size: 12px; color: var(--gray-medium); line-height: 1.5; }
+
+/* ── ТАРГЕТ БЛОКИ ── */
+.target-row { display: flex; gap: 12px; margin: 10px 0; }
+.target-item {
+  flex: 1; background: var(--white); border-radius: 10px; padding: 14px 16px;
+  box-shadow: var(--shadow); border-left: 4px solid var(--accent-blue-border);
+  text-align: center;
+}
+.target-item .t-label { font-size: 12px; font-weight: 700; color: var(--gray-medium); text-transform: uppercase; letter-spacing: 1px; }
+.target-item .t-value { font-family: 'Fira Code', monospace; font-size: 22px; font-weight: 500; color: #2B6190; margin-top: 4px; }
+.target-item .t-sub { font-size: 11.5px; color: var(--gray-medium); margin-top: 3px; }
+
+/* ── ПРИМЕРЫ ── */
+.example-block {
+  background: #F0F7FF; border-left: 3px solid var(--accent-blue-border);
+  border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 8px 0;
+  font-size: 12.5px; color: #2B6190; line-height: 1.6;
+}
+
+/* ── SUB-TITLE ── */
+.sub-title { font-size: 16px; font-weight: 800; margin: 22px 0 12px; color: var(--gray-medium); display: flex; align-items: center; gap: 8px; }
+
+/* ── CHECK LIST ── */
+.check-list { list-style: none; padding: 0; margin: 8px 0; }
+.check-list li { padding: 5px 0 5px 24px; font-size: 13px; position: relative; border-bottom: 1px solid #F0F0F0; line-height: 1.6; }
+.check-list li:last-child { border-bottom: none; }
+.check-list li::before { content: '•'; position: absolute; left: 6px; color: var(--yellow); font-weight: 800; font-size: 16px; top: 4px; }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: #E8E8E8; margin: 20px 0; }
+
+/* ── НОВИЧКИ ── */
+.newbie-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.newbie-card {
+  background: var(--white); border-radius: 12px; padding: 16px 18px;
+  box-shadow: var(--shadow); border-top: 3px solid var(--accent-blue-border);
+}
+.newbie-card .nc-title { font-size: 13px; font-weight: 800; color: #2B6190; margin-bottom: 10px; }
+.newbie-card .nc-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #F4F4F4; font-size: 12.5px; }
+.newbie-card .nc-row:last-child { border-bottom: none; }
+.newbie-card .nc-month { color: var(--gray-medium); }
+.newbie-card .nc-val { font-weight: 800; color: var(--gray-dark); font-family: 'Fira Code', monospace; }
+
+@media (max-width: 600px) {
+  .two-col, .metric-grid, .newbie-grid { grid-template-columns: 1fr; }
+  .weight-row, .target-row { flex-direction: column; }
+  .header h1 { font-size: 18px; }
+  .card { padding: 16px; }
+  .coef-table, .promo-table { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header-wrap">
+  <div class="header">
+    <div class="header-left">
+      <div class="sector-label">Сектор обслуживания</div>
+      <h1>Команда Лизы Ивановой</h1>
+    </div>
+    <div class="header-divider"></div>
+    <div class="header-right">
+      <div class="sector-label">Т-Возврат</div>
+      <div class="right-title">🏆 Мотивация</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav" id="nav">
+    <div class="nav-scroll">
+      <a href="index.html" class="nav-btn nav-home">🏠 Главная</a>
+      <span class="nav-sep"></span>
+      <button class="nav-btn active" data-section="metrics">⚙️ Метрики</button>
+      <button class="nav-btn" data-section="targets">🎯 Целевые значения</button>
+      <button class="nav-btn" data-section="discipline">🏛️ Дисциплина</button>
+      <button class="nav-btn" data-section="promo">📈 Повышения</button>
+      <button class="nav-btn" data-section="newbie">🆕 Новичкам</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ============ МЕТРИКИ ============ -->
+  <div class="section active" id="metrics">
+    <div class="section-title">⚙️ Метрики и вес в премии</div>
+
+    <div class="weight-row">
+      <div class="weight-block">
+        <div class="pct">50%</div>
+        <div class="label">Качество</div>
+        <div class="sublabel">Средний балл (K Качества)</div>
+      </div>
+      <div class="weight-block">
+        <div class="pct">50%</div>
+        <div class="label">Эффективность</div>
+        <div class="sublabel">% таргетных коммуникаций (K Эффективности)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">📖</span> Что означает каждая метрика</div>
+      <div class="metric-grid">
+        <div class="metric-item">
+          <div class="m-name">📊 Средний балл</div>
+          <div class="m-desc">Средний балл по оцененным коммуникациям (звонки + чаты)</div>
+        </div>
+        <div class="metric-item">
+          <div class="m-name">⏱️ % таргетных коммуникаций</div>
+          <div class="m-desc">Доля коммуникаций, где время диалога не превышает целевой показатель</div>
+        </div>
+        <div class="metric-item">
+          <div class="m-name">🖥️ СПО</div>
+          <div class="m-desc">Процент режима «Служебный» при работе в чатах</div>
+        </div>
+        <div class="metric-item">
+          <div class="m-name">📞 ПОСТ</div>
+          <div class="m-desc">Время в режиме «Поствызов» при работе на звонках</div>
+        </div>
+      </div>
+      <div class="note" style="margin-top:12px;">📌 СПО и ПОСТ — не входят в основные 50/50, но применяются как <strong>система вычетов</strong> от итогового KPI, если целевой показатель не достигнут.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">💰</span> Базовая ставка и офферы</div>
+      <ul class="check-list">
+        <li>Базовая ставка премии устанавливается <strong>согласно должности</strong> сотрудника</li>
+        <li><strong>Вознаграждение за офферы</strong> — дополнительная выплата за предложение клиенту оффера при выполнении его условий</li>
+        <li><strong>Вычет за неозвученные офферы</strong> — за определённое количество не озвученных предложений клиенту</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🔢</span> Формула премии</div>
+      <div class="rule-block">
+        <strong>Итоговая премия</strong> = Базовая ставка × (50% × K Качества + 50% × K Эффективности) × K Дисциплины − вычеты СПО/ПОСТ ± вычеты за офферы
+      </div>
+      <div class="info">💡 СПО и ПОСТ применяются как вычеты от итогового KPI только когда целевой показатель <strong>не достигнут</strong>. При работе на 2 каналах — вычет для каждого канала взвешивается по доле коммуникаций. Если доля одного канала &lt;15% — берётся только основной вычет.</div>
+    </div>
+  </div>
+
+  <!-- ============ ЦЕЛЕВЫЕ ЗНАЧЕНИЯ ============ -->
+  <div class="section" id="targets">
+    <div class="section-title">🎯 Целевые значения и коэффициенты</div>
+
+    <div class="sub-title">📊 Качество — средний балл по чатам</div>
+    <div class="card">
+      <table class="coef-table">
+        <thead>
+          <tr><th>Средний балл</th><th>Коэффициент качества</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0 — 74,99</td><td><span class="k-zero">0</span></td></tr>
+          <tr><td>75 — 89,99</td><td><span class="k-low">0,3</span></td></tr>
+          <tr><td>90 — 94,99</td><td><span class="k-mid">0,7</span></td></tr>
+          <tr><td>95 — 99,99</td><td><span class="k-ok">1,0</span></td></tr>
+          <tr><td>≥ 100</td><td><span class="k-great">1,1</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note" style="margin-top:8px;">
+        📌 <strong>Примечания:</strong><br>
+        • Округление — по математическим правилам до 2 знаков после запятой<br>
+        • КО и КО–15 учитывается как <strong>0</strong><br>
+        • КО с вычетом в рублях (фин. корректировки, манера) → вычет применяется ко <strong>всей сумме премии</strong><br>
+        • Если оценок за период нет → K качества = <strong>1</strong>
+      </div>
+      <div class="example-block">
+        Сотрудник получил 10 оценок в TQM: звонки — 100, 100, 100, 80; чаты — 100, 100, КО 0–15, 100, 50, 100.<br>
+        КО–15 учитывается как 0. Средний балл считается по всем оценкам.
+      </div>
+    </div>
+
+    <div class="sub-title">⏱️ Эффективность — таргетное время</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">🎯</span> Таргеты по чатам (T-vozvrat)</div>
+      <div class="target-row">
+        <div class="target-item">
+          <div class="t-label">Новичок</div>
+          <div class="t-value">5:22</div>
+          <div class="t-sub">стаж на СГ до 2 мес. или в компании до 3 мес.</div>
+        </div>
+        <div class="target-item">
+          <div class="t-label">Опытный</div>
+          <div class="t-value">5:16</div>
+          <div class="t-sub">стаж на скилл-группе более 2 месяцев</div>
+        </div>
+      </div>
+      <div class="note" style="margin-top:8px;">
+        📌 <strong>Что учитывается при расчёте:</strong><br>
+        • При расчёте длительности чата применяется <strong>склейка сегментов</strong><br>
+        • В расчёт идут только входящие коммуникации длительностью <strong>не менее 10 секунд</strong><br>
+        • Если несколько чатов в работе — учитывается только <strong>чистое время работы с чатом</strong>. Если чат снят системой — идёт в учёт полностью<br>
+        • Если в чате есть параллельный звонок в мультиканале — длительность звонка <strong>вычитается</strong> из длительности чатов
+      </div>
+    </div>
+
+    <div class="sub-title">⏱️ Доля таргетных коммуникаций (ДТК)</div>
+    <div class="card">
+      <table class="coef-table">
+        <thead>
+          <tr><th>ДТК, %</th><th>Коэффициент эффективности</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0 — 59,99</td><td><span class="k-zero">0</span></td></tr>
+          <tr><td>60 — 69,99</td><td><span class="k-low">0,3</span></td></tr>
+          <tr><td>70 — 74,99</td><td><span class="k-mid">0,7</span></td></tr>
+          <tr><td>75 — 79,99</td><td><span class="k-ok">1,0</span></td></tr>
+          <tr><td>≥ 80</td><td><span class="k-great">1,1</span></td></tr>
+        </tbody>
+      </table>
+      <div class="example-block">
+        Сотрудник отработал 1000 коммуникаций: звонки 520 (из них 502 в таргете), чаты 480 (из них 390 в таргете).<br>
+        ДТК = (502 + 390) / 1000 = 89,2% → K эффективности = 1,1
+      </div>
+    </div>
+
+    <div class="sub-title">🖥️ СПО — вычет (чаты)</div>
+    <div class="card">
+      <table class="coef-table">
+        <thead>
+          <tr><th>СПО, %</th><th>Вычет от KPI</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>менее 5</td><td><span class="k-ok">0 — вычетов нет</span></td></tr>
+          <tr><td>5 — 10</td><td><span class="k-low">0,2</span></td></tr>
+          <tr><td>более 10</td><td><span class="k-zero">0,5</span></td></tr>
+        </tbody>
+      </table>
+      <div class="tip" style="margin-top:8px;">✅ СПО &lt;5% → вычетов нет вообще. Пример: 500 чатов, 0 звонков, СПО = 3,94% → вычета нет.</div>
+      <div class="note">📌 Округление — по математическим правилам до 2 знаков после запятой.</div>
+    </div>
+  </div>
+
+  <!-- ============ ДИСЦИПЛИНА ============ -->
+  <div class="section" id="discipline">
+    <div class="section-title">🏛️ Дисциплина</div>
+
+    <div class="rule-block">
+      <strong>⚠️ Дисциплина — важнейший показатель.</strong> Любые нарушения (невыходы, опоздания и т.д.) влияют на коэффициент дисциплины, который умножается на всю сумму премии.
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">📋</span> Что учитывается, а что нет</div>
+      <div class="two-col">
+        <div class="tip">
+          <strong>✅ Не учитывается:</strong><br>
+          • Одно опоздание длительностью <strong>до 10 минут</strong> за календарный месяц<br>
+          • Четыре перегула длительностью <strong>до 10 минут</strong> за календарный месяц
+        </div>
+        <div class="warning">
+          <strong>🚫 Учитывается:</strong><br>
+          • Все остальные опоздания — <strong>независимо от времени</strong><br>
+          • Невыходы — <strong>всегда</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">📐</span> Примеры расчёта K дисциплины</div>
+      <div class="example-block">
+        <strong>Ситуация 1:</strong> 2 опоздания + 0 невыходов → K дисциплины = <strong>0,95</strong>
+      </div>
+      <div class="example-block">
+        <strong>Ситуация 2:</strong> 2 опоздания (одно 2 мин, другое 13 мин) + 1 невыход.<br>
+        Опоздание на 2 мин — не учитываем (до 10 мин). В учёт: 1 невыход + 1 опоздание → K дисциплины = <strong>0,77</strong>
+      </div>
+      <div class="example-block">
+        <strong>Ситуация 3:</strong> 0 опозданий + 0 невыходов → K дисциплины = <strong>1,0</strong> 🎉
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ПОВЫШЕНИЯ ============ -->
+  <div class="section" id="promo">
+    <div class="section-title">📈 Минимальные требования для повышения</div>
+
+    <div class="info" style="margin-bottom:16px;">
+      💡 Показатели качества и эффективности необходимо выполнять <strong>ежемесячно</strong> на протяжении всего рассматриваемого периода. Дисциплина смотрится как <strong>общее количество</strong> нарушений за период.
+    </div>
+
+    <div class="card" style="padding: 0; overflow: hidden; border-left: none;">
+      <table class="promo-table">
+        <thead>
+          <tr>
+            <th>Должность</th>
+            <th>K Качества</th>
+            <th>K Эффективности</th>
+            <th>Дисциплина за период</th>
+            <th>Период</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pos-badge">Специалист</span></td>
+            <td colspan="4" style="text-align:left; color: var(--gray-medium); font-size:12.5px;">Успешно пройти собеседование</td>
+          </tr>
+          <tr>
+            <td><span class="pos-badge">Эксперт</span></td>
+            <td><span class="k-low" style="font-family:'Fira Code',monospace;font-weight:700;">0,3</span></td>
+            <td><span class="k-ok" style="font-family:'Fira Code',monospace;font-weight:700;">1</span></td>
+            <td style="text-align:left; font-size:12px;">Допустимо 2 опоздания<br>Допустимо 2 перегула<br>Невыходов нет</td>
+            <td>2 мес.</td>
+          </tr>
+          <tr>
+            <td><span class="pos-badge">Ведущий специалист</span></td>
+            <td><span class="k-mid" style="font-family:'Fira Code',monospace;font-weight:700;">0,7</span></td>
+            <td><span class="k-ok" style="font-family:'Fira Code',monospace;font-weight:700;">1</span></td>
+            <td style="text-align:left; font-size:12px;">Допустимо 1 опоздание<br>Допустимо 1 перегул<br>Невыходов нет</td>
+            <td>3 мес.</td>
+          </tr>
+          <tr>
+            <td><span class="pos-badge">Главный специалист</span></td>
+            <td><span class="k-ok" style="font-family:'Fira Code',monospace;font-weight:700;">1</span></td>
+            <td><span class="k-ok" style="font-family:'Fira Code',monospace;font-weight:700;">1</span></td>
+            <td style="text-align:left; font-size:12px;">Опозданий нет<br>Перегулов нет<br>Невыходов нет</td>
+            <td>3 мес.</td>
+          </tr>
+          <tr>
+            <td><span class="pos-badge">Ведущий эксперт</span></td>
+            <td><span class="k-ok" style="font-family:'Fira Code',monospace;font-weight:700;">1</span></td>
+            <td><span class="k-great" style="font-family:'Fira Code',monospace;font-weight:700;">1,1</span></td>
+            <td style="text-align:left; font-size:12px;">Опозданий нет<br>Перегулов нет<br>Невыходов нет</td>
+            <td>3 мес.</td>
+          </tr>
+          <tr>
+            <td><span class="pos-badge">Главный эксперт</span></td>
+            <td><span class="k-great" style="font-family:'Fira Code',monospace;font-weight:700;">1,1</span></td>
+            <td><span class="k-great" style="font-family:'Fira Code',monospace;font-weight:700;">1,1</span></td>
+            <td style="text-align:left; font-size:12px;">Опозданий нет<br>Перегулов нет<br>Невыходов нет</td>
+            <td>3 мес.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">📌 Период — количество месяцев, на протяжении которых необходимо выполнять указанные коэффициенты непрерывно.</div>
+  </div>
+
+  <!-- ============ НОВИЧКАМ ============ -->
+  <div class="section" id="newbie">
+    <div class="section-title">🆕 Поддержка новичков</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">👤</span> Кто такой новичок</div>
+      <div class="teal-block">Новичок — сотрудник со стажем на скилл-группе <strong>до 2 месяцев включительно</strong> или со стажем в компании <strong>до 3 месяцев включительно</strong>.</div>
+      <div class="tip" style="margin-top:8px;">✅ С момента подписания договора сотрудник участвует в рейтинге и в премии.</div>
+    </div>
+
+    <div class="sub-title">💳 Гарантированный минимум премии</div>
+    <div class="newbie-grid">
+      <div class="newbie-card">
+        <div class="nc-title">📅 Устроился до 19-го числа</div>
+        <div class="nc-row"><span class="nc-month">1-й месяц</span><span class="nc-val">≥ 50%</span></div>
+        <div class="nc-row"><span class="nc-month">2-й месяц</span><span class="nc-val">≥ 25%</span></div>
+      </div>
+      <div class="newbie-card">
+        <div class="nc-title">📅 Устроился с 20-го числа</div>
+        <div class="nc-row"><span class="nc-month">1-й месяц</span><span class="nc-val">≥ 50%</span></div>
+        <div class="nc-row"><span class="nc-month">2-й месяц</span><span class="nc-val">≥ 25%</span></div>
+        <div class="nc-row"><span class="nc-month">3-й месяц</span><span class="nc-val">≥ 25%</span></div>
+      </div>
+    </div>
+
+    <div class="note">📌 Расчёт производится с учётом <strong>отработанных смен</strong>. Если по фактическим показателям премия меньше гарантированного минимума — производится доплата до минимума.<br><br>Суммы в примерах указаны в <strong>gross</strong> (до вычета налогов).</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">📐</span> Пример расчёта</div>
+      <div class="example-block">
+        Сотрудник подписал договор 15.04. Необходимо отработать 108 ч из 198 ч в месяце.<br>
+        При высших коэффициентах за полный месяц получил бы 5 000 ₽ премии.<br>
+        По фактическим часам (108/198): 2 727,27 ₽.<br>
+        Если фактическая премия (2 000 ₽) ниже 50% базовой ставки (2 500 ₽) → доплата 500 ₽.<br>
+        Итого выплата с учётом часов: <strong>1 363,64 ₽</strong>.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(btn.dataset.section).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>

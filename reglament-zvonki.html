@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Регламент звонков</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #FFDD2D;
+  --yellow-light: #FFF6CC;
+  --yellow-soft: #FFFBE6;
+  --gray-dark: #333333;
+  --gray-medium: #5A5A5A;
+  --gray-light: #F5F5F5;
+  --accent-blue: #E8F4FD;
+  --accent-blue-border: #B8DCF0;
+  --accent-green: #E8F8E8;
+  --accent-green-border: #A8D8A8;
+  --accent-orange: #FFF3E0;
+  --accent-orange-border: #FFD0A0;
+  --accent-red: #FFF0F0;
+  --accent-red-border: #FFB8B8;
+  --accent-purple: #F3EEFF;
+  --accent-purple-border: #D4C4F0;
+  --accent-teal: #E6F7F7;
+  --accent-teal-border: #A0D8D8;
+  --white: #FFFFFF;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-hover: 0 4px 20px rgba(0,0,0,0.1);
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #FAFAFA 0%, #F0F0F0 100%);
+  color: var(--gray-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header-wrap {
+  max-width: 900px;
+  margin: 36px auto 0;
+  padding: 0 20px;
+}
+
+.header {
+  background: var(--yellow);
+  border-radius: 18px;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  height: 80px;
+  box-shadow: 0 4px 20px rgba(255, 221, 45, 0.35);
+}
+
+.header-left { flex: 1; }
+.header-divider {
+  width: 1px; height: 40px;
+  background: rgba(0,0,0,0.15);
+  margin: 0 32px; flex-shrink: 0;
+}
+.header-right { text-align: right; }
+
+.header .sector-label {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--gray-medium); margin-bottom: 2px;
+}
+.header h1 {
+  font-size: 22px; font-weight: 800;
+  color: var(--gray-dark); letter-spacing: -0.5px;
+}
+.header .right-title {
+  font-size: 16px; font-weight: 800;
+  color: var(--gray-dark); letter-spacing: -0.3px;
+}
+
+/* ── NAV ── */
+.nav-wrap {
+  max-width: 900px;
+  margin: 10px auto 0;
+  padding: 0 20px;
+  position: sticky;
+  top: 12px;
+  z-index: 99;
+}
+
+.nav {
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.nav-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+}
+
+.nav-btn {
+  padding: 7px 15px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-medium);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+.nav-btn:hover { background: var(--gray-light); color: var(--gray-dark); }
+.nav-btn.active { background: var(--yellow); color: var(--gray-dark); }
+.nav-home {
+  color: var(--gray-dark);
+  text-decoration: none;
+}
+.nav-sep {
+  width: 1px;
+  background: #E0E0E0;
+  margin: 4px 2px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+/* ── CONTAINER ── */
+.container { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; }
+
+.section { display: none; animation: fadeIn 0.35s ease; }
+.section.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-size: 22px; font-weight: 800; margin-bottom: 20px;
+  padding-bottom: 10px; border-bottom: 3px solid var(--yellow); display: inline-block;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--white); border-radius: var(--radius); padding: 20px 22px;
+  margin-bottom: 16px; box-shadow: var(--shadow); border-left: 4px solid var(--yellow);
+  transition: box-shadow 0.25s ease;
+}
+.card:hover { box-shadow: var(--shadow-hover); }
+
+.card-title {
+  font-size: 15px; font-weight: 800; color: var(--gray-dark);
+  margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px;
+}
+.card-title .emoji { flex-shrink: 0; font-size: 18px; }
+
+/* ── ТИПОВЫЕ БЛОКИ ── */
+.warning {
+  background: var(--accent-red); border: 1px solid var(--accent-red-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; font-weight: 700; color: #C04040;
+}
+
+.tip {
+  background: var(--accent-green); border: 1px solid var(--accent-green-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; color: #3A7A3A;
+}
+
+.note {
+  background: var(--accent-orange); border: 1px solid var(--accent-orange-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; color: #8B6914;
+}
+
+.info {
+  background: var(--accent-blue); border: 1px solid var(--accent-blue-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; color: #2B6190;
+}
+
+.rule-block {
+  background: var(--yellow-soft); border: 2px solid var(--yellow);
+  border-radius: 10px; padding: 16px 18px; margin: 16px 0;
+  font-size: 13.5px; line-height: 1.7;
+}
+.rule-block strong { color: var(--gray-dark); }
+
+.teal-block {
+  background: var(--accent-teal); border: 1px solid var(--accent-teal-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; color: #2B6B6B; line-height: 1.7;
+}
+
+.forbidden {
+  background: #FFF0F0; border: 1px solid #FFB8B8;
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; color: #C04040; line-height: 1.7;
+}
+
+/* ── ФРАЗА-ПРИМЕР ── */
+.phrase {
+  background: var(--accent-purple); border: 1px solid var(--accent-purple-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; color: #6040A0; line-height: 1.7;
+  font-style: italic;
+}
+.phrase::before { content: '💬 '; font-style: normal; }
+
+/* ── СПИСКИ ── */
+.check-list { list-style: none; padding: 0; margin: 8px 0; }
+.check-list li {
+  padding: 5px 0 5px 24px; font-size: 13px; position: relative;
+  border-bottom: 1px solid #F0F0F0; line-height: 1.6;
+}
+.check-list li:last-child { border-bottom: none; }
+.check-list li::before {
+  content: '•'; position: absolute; left: 6px;
+  color: var(--yellow); font-weight: 800; font-size: 16px; top: 4px;
+}
+
+.num-list { padding-left: 20px; margin: 8px 0; }
+.num-list li {
+  font-size: 13px; padding: 4px 0; line-height: 1.6;
+  border-bottom: 1px solid #F4F4F4;
+}
+.num-list li:last-child { border-bottom: none; }
+
+/* ── SUB-TITLE ── */
+.sub-title {
+  font-size: 16px; font-weight: 800; margin: 22px 0 12px;
+  color: var(--gray-medium); display: flex; align-items: center; gap: 8px;
+}
+
+/* ── TWO-COL ── */
+.two-col {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin: 10px 0;
+}
+@media (max-width: 600px) {
+  .two-col { grid-template-columns: 1fr; }
+  .header h1 { font-size: 18px; }
+  .card { padding: 16px; }
+}
+
+/* ── BADGE ── */
+.badge {
+  display: inline-block; padding: 2px 10px; border-radius: 12px;
+  font-size: 11px; font-weight: 700; margin-left: 6px;
+}
+.badge-yes { background: #E8F8E8; color: #3A7A3A; }
+.badge-no  { background: #FFF0F0; color: #C04040; }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: #E8E8E8; margin: 20px 0; }
+
+/* ── PRIORITY LIST ── */
+.priority-list { list-style: none; padding: 0; margin: 8px 0; counter-reset: priority; }
+.priority-list li {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 8px 0; border-bottom: 1px solid #F0F0F0; font-size: 13px; line-height: 1.5;
+  counter-increment: priority;
+}
+.priority-list li:last-child { border-bottom: none; }
+.priority-list li::before {
+  content: counter(priority);
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 22px;
+  background: var(--yellow); color: var(--gray-dark);
+  border-radius: 50%; font-size: 11px; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+}
+</style>
+</head>
+<body>
+
+<div class="header-wrap">
+  <div class="header">
+    <div class="header-left">
+      <div class="sector-label">Сектор обслуживания</div>
+      <h1>Команда Лизы Ивановой</h1>
+    </div>
+    <div class="header-divider"></div>
+    <div class="header-right">
+      <div class="sector-label">Т-Возврат</div>
+      <div class="right-title">📞 Регламент звонков</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav" id="nav">
+    <div class="nav-scroll">
+      <a href="index.html" class="nav-btn nav-home">🏠 Главная</a>
+      <span class="nav-sep"></span>
+      <button class="nav-btn active" data-section="main">⚡ Главное</button>
+      <button class="nav-btn" data-section="greeting">👋 Приветствие</button>
+      <button class="nav-btn" data-section="hold">⏸️ Завешивание</button>
+      <button class="nav-btn" data-section="callback">📡 Перезвон</button>
+      <button class="nav-btn" data-section="hard">🔥 Сложные ситуации</button>
+      <button class="nav-btn" data-section="style">💬 Стиль общения</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ============ ГЛАВНОЕ ============ -->
+  <div class="section active" id="main">
+    <div class="section-title">⚡ Главное — алгоритм консультации</div>
+
+    <div class="rule-block">
+      <strong>📋 Алгоритм звонка:</strong> Специнфо → сущность проблемы → вопрос из саммари → выслушай → негатив → приоритет вопросов → завесь → консультация → завершение
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">1️⃣</span> Перед консультацией</div>
+      <ul class="check-list">
+        <li>Ознакомься со <strong>специнфо</strong> на контакте</li>
+        <li>Проверь <strong>«сущность проблемы»</strong> клиента</li>
+        <li>Задай вопрос из саммари фичи <strong>«Саммари с робота в звонках»</strong></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">2️⃣</span> Выслушай клиента</div>
+      <div class="tip">✅ Не перебивай. Задай уточняющие вопросы, чтобы точно выявить потребность.</div>
+      <div class="note">📌 Если клиент обращается с негативом — <strong>сначала проработай негатив</strong>, потом решай вопрос.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">3️⃣</span> Приоритет вопросов</div>
+      <ol class="priority-list">
+        <li><strong>Безопасность</strong> — блокировка карт, сброс привязки МП и т.п.</li>
+        <li><strong>Претензия</strong> — «у меня что-то сломалось», «не начислили кэшбэк»</li>
+        <li><strong>Должники</strong> — открывается автоматически, переключение в Collection</li>
+        <li><strong>Остальные вопросы</strong> — тариф, ПЛ, доступный остаток, условия акции</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">4️⃣</span> Консультация</div>
+      <ul class="check-list">
+        <li>Завесь клиента если нужно время</li>
+        <li>Обязательно проходи по <strong>тематической процедуре</strong> по каждому вопросу</li>
+        <li>Предоставь развёрнутую консультацию. Дополнительно: TWork, сайт Т-Банка, Т-Помощь</li>
+        <li>Старайся решать все вопросы <strong>самостоятельно</strong></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">5️⃣</span> Завершение</div>
+      <div class="tip">✅ Завершать звонок можно, когда клиент подтверждает, что вопрос решён и/или ответ ему понятен.</div>
+      <div class="warning">🚫 Не спрашивай «Есть ли ещё вопросы?» — ты даёшь клиенту повод их придумать.</div>
+      <div class="phrase">Рад был помочь, всего доброго!</div>
+      <div class="note">📌 Если клиент не кладёт трубку после прощания — через <strong>3 секунды</strong> сбрось звонок сам.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">⚠️</span> Если коллега проконсультировал неправильно</div>
+      <div class="note">📌 Обязательно извинись. Если клиент требует передать жалобу — зафиксируй по процедуре <strong>«Жалоба на клиентское обслуживание»</strong>.</div>
+    </div>
+  </div>
+
+  <!-- ============ ПРИВЕТСТВИЕ ============ -->
+  <div class="section" id="greeting">
+    <div class="section-title">👋 Приветствие и начало звонка</div>
+
+    <div class="sub-title">📲 Если контакт подгрузился</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">✅</span> Стандартное приветствие</div>
+      <div class="tip">Назови своё имя и <strong>имя клиента</strong> (то, что выделено жирным шрифтом).</div>
+      <div class="rule-block">
+        <strong>🤖 Фича: Саммари с робота</strong><br>
+        В начале разговора используй подсказки из блоков <strong>«Спроси»</strong> и <strong>«Детали»</strong> вместо стандартного «Какой у вас вопрос?»
+      </div>
+      <div class="phrase">Меня зовут [Имя], здравствуйте. У вас вопрос по [зачитать вопрос из саммари].</div>
+      <div class="phrase">Меня зовут [Имя], здравствуйте. Вы хотели [зачитать вопрос из саммари].</div>
+      <div class="info">💡 Инструмент помогает не заставлять клиента повторяться и быстрее погружаться в суть проблемы.</div>
+      <div class="divider"></div>
+      <div class="two-col">
+        <div class="tip">
+          <strong>✅ Используем, если:</strong><br>
+          В интерфейсе отображается фраза в блоке <strong>«Спроси»</strong>
+        </div>
+        <div class="forbidden">
+          <strong>🚫 Не используем, если:</strong><br>
+          • Нет фразы в «Спроси»<br>
+          • Фича ещё загружается, а клиент уже переведён<br>
+          • В тексте есть явные ошибки или «галлюцинации»
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-title">🔍 Если контакт не подгрузился</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">❓</span> Поиск контакта вручную</div>
+      <ol class="num-list">
+        <li>Поздоровайся с клиентом, назови своё имя</li>
+        <li>Выслушай вопрос</li>
+        <li>Попроси назвать ФИО + дату рождения или мобильный номер для поиска</li>
+      </ol>
+      <div class="warning">🚫 Сам ФИО клиента не называй — только проси клиента сообщить.</div>
+    </div>
+
+    <div class="sub-title">📋 Если открылась страница с потенциальными контактами</div>
+    <div class="card">
+      <div class="tip">✅ Уточни ФИО у обратившегося. Сам не называй.</div>
+    </div>
+
+    <div class="sub-title">🔇 Если клиента не слышно</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">📵</span> Клиент не успел задать вопрос</div>
+      <ol class="num-list">
+        <li>Обязательно поздоровайся</li>
+        <li>Зачитай вопрос из саммари</li>
+        <li>Если клиента всё равно не слышно — скажи: «Вас не слышно. Перезвоните нам, пожалуйста, или напишите в чате»</li>
+        <li>Подожди 15 секунд. Если ответа нет — положи трубку</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ============ ЗАВЕШИВАНИЕ ============ -->
+  <div class="section" id="hold">
+    <div class="section-title">⏸️ Завешивание и ожидание</div>
+
+    <div class="rule-block">
+      <strong>⏱️ Основное правило:</strong> Завешивай клиента <strong>не более чем на 2 минуты</strong>. Если нужно больше — по истечении двух минут вернись к клиенту и завесь повторно.
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🔘</span> Используй кнопку HOLD</div>
+      <div class="tip">✅ Кнопка «HOLD» запускает двухминутный таймер — удобно для контроля времени.</div>
+      <div class="warning">🚫 Не используй MUTE во время общения — клиент должен слышать, что ты занимаешься его вопросом.<br>
+      <em>Исключение:</em> откашливание или чихание — тогда MUTE допустим.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">💬</span> Что говорить при завешивании</div>
+      <div class="tip">✅ Называй конкретные цели или причины ожидания:</div>
+      <div class="phrase">Сейчас посмотрю операции</div>
+      <div class="phrase">Сейчас ознакомлюсь с деталями обращения</div>
+      <div class="phrase">Мне потребуется ещё немного времени, оставайтесь, пожалуйста, на линии</div>
+      <div class="divider"></div>
+      <div class="forbidden">
+        <strong>🚫 Не говори:</strong><br>
+        «Система загружается» / «Подгружаются данные в системе» / «Нужно подготовить систему» / «Программа грузится» / «Открываю процедуру» / «Процедура пишет»
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🔙</span> Возврат после завешивания</div>
+      <div class="warning">🚫 Не благодари клиента за ожидание!</div>
+      <div class="tip">✅ Вместо этого расскажи, что делал, пока клиент ждал:</div>
+      <div class="phrase">Я разобрался, сейчас всё расскажу…</div>
+      <div class="phrase">Проверил операции…</div>
+      <div class="phrase">Уточнил по документам…</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">📊</span> Ограничения по завешиванию</div>
+      <ul class="check-list">
+        <li>Не более <strong>2 раз</strong> на один вопрос клиента</li>
+        <li>Одно завешивание — не более <strong>2 минут</strong></li>
+        <li>Если нужно чуть больше (до 1 минуты) — можешь не возвращаться для перезавешивания</li>
+        <li>По техническим причинам (ошибка процедуры, зависание системы) — можно увеличить до <strong>5 минут</strong></li>
+      </ul>
+      <div class="note">📌 Не озвучивай время при завешивании — это затягивает диалог. Озвучь только если клиент уточняет.</div>
+      <div class="tip">✅ Используй фразы: «Оставайтесь на линии» / «Ожидайте, пожалуйста»</div>
+    </div>
+
+    <div class="sub-title">⏳ Если клиент просит подождать тебя</div>
+    <div class="card">
+      <ol class="num-list">
+        <li>Жди 2 минуты</li>
+        <li>Спроси, готов ли он продолжить разговор</li>
+        <li>Если нужно ещё время — предложи написать в чат или перезвонить</li>
+        <li>Если не ответил или просит перезвонить — скажи, что свяжешься через 5–10 минут, заверши звонок, прими следующий, перезвони</li>
+      </ol>
+    </div>
+
+    <div class="sub-title">🙈 Если клиент завесил тебя без предупреждения</div>
+    <div class="card">
+      <ol class="num-list">
+        <li>Подожди на линии 10 секунд</li>
+        <li>Если клиент не вернулся — заверши звонок</li>
+        <li>Перезвони клиенту</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ============ ПЕРЕЗВОН ============ -->
+  <div class="section" id="callback">
+    <div class="section-title">📡 Перезвон, обрыв и стоимость звонка</div>
+
+    <div class="sub-title">🔁 Когда нужно перезвонить</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">📋</span> Случаи для перезвона</div>
+      <ol class="priority-list">
+        <li>Обрыв связи</li>
+        <li>Требуется по процедуре</li>
+        <li>Перестали слышать клиента</li>
+        <li>Клиент завершил звонок, но консультация не окончена и/или не получили подтверждения</li>
+        <li>Клиент просит перезвонить</li>
+      </ol>
+    </div>
+
+    <div class="sub-title">📞 Как перезвонить</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">🔢</span> Порядок действий</div>
+      <ol class="num-list">
+        <li>Запусти процедуру <strong>«Перезвонить клиенту, звонок сорвался»</strong></li>
+        <li>Если есть пункт «На номер, с которого звонил клиент» — выбираем его. Иначе — на «Контактный номер»</li>
+        <li>Если не дозвонился — позвони ещё раз на контактный номер</li>
+        <li>Жди ответа не более <strong>30 секунд</strong> (отсчёт с первого гудка)</li>
+        <li>Если ответил автоответчик или линия занята — сразу завершай звонок</li>
+        <li>Если не дозвонился — пройди по процедуре до конца, кратко зафикси причину звонка. Можно отправить информацию в чат по процедуре «Отправка исходящего чата»</li>
+      </ol>
+      <div class="divider"></div>
+      <div class="tip">✅ Если дозвонился: скажи «Здравствуйте. Меня зовут [Имя], сотрудник Т-Банка». Убедись, что это клиент — обратись по И.О.</div>
+    </div>
+
+    <div class="sub-title">🔇 Если перестали слышать клиента</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">📵</span> Алгоритм</div>
+      <div class="note">📌 Если вопрос клиента не озвучен — используй вопрос из саммари (блок «Спроси» и «Детали»).</div>
+      <ol class="num-list">
+        <li>Скажи клиенту «Вас не слышно»</li>
+        <li>Подожди 10 секунд</li>
+        <li>Повтори, что клиента не слышно, и что сейчас перезвонишь</li>
+        <li>Заверши звонок</li>
+        <li>Перезвони клиенту</li>
+      </ol>
+      <div class="phrase">К сожалению, не смогу вам перезвонить позднее. Перезвоните нам, пожалуйста, самостоятельно или обратитесь в чате, когда вам будет удобно.</div>
+      <div class="note">📌 Если клиент настаивает на перезвоне позднее — создай задание по процедуре <strong>«Связаться позже»</strong>.</div>
+    </div>
+
+    <div class="sub-title">💰 Стоимость звонка для клиента</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">📱</span> Платный или бесплатный?</div>
+      <div class="tip">✅ Звонки на номер <strong>8-800</strong> — бесплатны с территории РФ с операторов РФ.</div>
+      <div class="note">📌 Звонок на городской номер (495, 499) может быть платным. <strong>Не говори «платный»</strong> — лучше «городской номер».</div>
+      <div class="info">Если клиент жалуется на дороговизну звонка — уточни, на какой номер звонит, и предложи альтернативу: звонок на 8-800, звонок через приложение или предложи перезвонить клиенту.</div>
+    </div>
+
+    <div class="sub-title">🌍 Звонок из-за границы</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">✈️</span> Если клиент за рубежом</div>
+      <div class="info">Узнай, платный ли звонок для клиента. Если платный — предложи альтернативы:<br>
+        <ul class="check-list" style="margin-top:8px;">
+          <li>Онлайн-звонок через наше приложение</li>
+          <li>Написать в чат</li>
+        </ul>
+      </div>
+      <div class="note">📌 Если вопрос требует звонка с контактного номера (например, проверочный код из СМС) — постарайся решить максимально быстро.</div>
+    </div>
+
+    <div class="sub-title">👶 Нюансы для семейного банкинга (СОСБ Family)</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">👨‍👩‍👧</span> Перезвон при работе с детскими картами</div>
+      <ul class="check-list">
+        <li>Клиенту <strong>до 17 лет включительно</strong>, только карта Junior — обращаться <strong>просто по имени</strong></li>
+        <li>Клиенту <strong>14–17 лет</strong>, есть Junior и взрослая Black — обращаться <strong>просто по имени</strong> (приоритет — наличие Junior)</li>
+        <li>Клиенту <strong>14–17 лет</strong>, только взрослая Black — <strong>общие правила</strong>, обращаться по И.О.</li>
+        <li>Клиенту <strong>18+</strong>, есть и Junior и Black — приоритет Black, обращаться <strong>по И.О.</strong></li>
+      </ul>
+      <div class="divider"></div>
+      <div class="card-title" style="margin-top:4px;"><span class="emoji">💳</span> Перезвон донору / родителю</div>
+      <div class="warning">🚫 При звонке донору/владельцу счёта/родителю — <strong>запрещено называть его И.О.</strong>, так как он не общался с банком ни в каких каналах.</div>
+      <div class="phrase">Здравствуйте, меня зовут [Имя], сотрудник Т-Банка. К нам обратился держатель дополнительной карты, выпущенной к вашему счёту. Для решения его вопроса нам нужно убедиться, что мы разговариваем с владельцем счёта. Представьтесь, пожалуйста.</div>
+      <div class="two-col" style="margin-top:10px;">
+        <div class="tip"><strong>✅ Представился:</strong><br>Сообщаем цель звонка и решаем вопрос.</div>
+        <div class="forbidden"><strong>🚫 Отказался:</strong><br>«Пожалуйста, свяжитесь с нами в удобное время — в чате приложения или по звонку. Более подробную информацию напишу вам в чате. Всего доброго!»</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ СЛОЖНЫЕ СИТУАЦИИ ============ -->
+  <div class="section" id="hard">
+    <div class="section-title">🔥 Сложные ситуации</div>
+
+    <div class="sub-title">🆘 Сложный вопрос клиента</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">🤝</span> Помощь по обращению</div>
+      <div class="info">Если ты не работаешь на линии помощи и вопрос сложный, или несколько минут не знаешь что сказать — используй процедуру TCRM <strong>«Помощь по обращению»</strong>. Опытный сотрудник постарается помочь.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">💼</span> Сложный кейс (линия помощи)</div>
+      <div class="info">Если ты работаешь на линии помощи и тебе доступен режим «Сложный кейс» — используй его. Если вопрос клиента требует расчётов или серьёзной проверки — переведи в оффлайн.</div>
+      <div class="phrase">Артём, для решения вашего вопроса мне потребуется время, давайте я подготовлю ответ и перезвоню вам ориентировочно в течение 15 минут.</div>
+      <div class="warning">🚫 Обязательно перезвони в течение 15 минут. Если будешь передавать другому сотруднику — озвучь ему то время, которое обещал клиенту.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">👔</span> Просит старшего сотрудника</div>
+      <ul class="check-list">
+        <li>Ознакомься с ситуацией, дай доступное пояснение, постарайся успокоить</li>
+        <li>Дай понять, что ты поможешь решить вопрос</li>
+        <li>Ни в коем случае не пытайся переспорить клиента — даже если он не прав</li>
+        <li>Если клиент продолжает настаивать — процедура <strong>«Клиент просит переключить на старшего сотрудника»</strong></li>
+      </ul>
+    </div>
+
+    <div class="sub-title">😤 Мат, оскорбления, угрозы, хамство</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">💡</span> Как понимать агрессию</div>
+      <div class="teal-block">Мат и хамство — не значит, что клиент хочет только ругаться. Часто это единственный способ, который, как ему кажется, даст понять, что ему нужна помощь. Если клиент злится — ему плохо, он наедине со своей проблемой. Не принимай оскорбления на свой счёт.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🛠️</span> Алгоритм при агрессии</div>
+      <ol class="num-list">
+        <li>Запусти процедуру <strong>«Хулиганское обращение»</strong> и действуй по ней</li>
+        <li>Если у клиента есть вопрос по банковским продуктам — <strong>нельзя бросать</strong> (кроме личных оскорблений)</li>
+        <li>Вежливо предупреди о корректной форме общения</li>
+        <li>После 2 предупреждений — можно попрощаться и завершить диалог</li>
+      </ol>
+      <div class="divider"></div>
+      <div class="two-col">
+        <div class="phrase">Я понимаю, что вы стоите у банкомата в -30 уже целый час, сейчас сделаю всё возможное, чтобы как можно быстрее помочь вам…</div>
+        <div class="phrase">[ИО], давайте во всём разберёмся. Только, пожалуйста, давайте будем общаться вежливо. Иначе мне придётся закончить диалог, а я не смогу помочь.</div>
+      </div>
+      <div class="phrase">Не могу продолжать диалог в таком тоне, всего доброго.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🚫</span> Строго запрещено</div>
+      <div class="forbidden">
+        • Использовать нецензурную лексику<br>
+        • Грубить клиенту — даже если он матерится. Сглаживай негатив<br>
+        • Спорить с клиентом и перебивать его<br>
+        • Завершать звонок <strong>без предупреждения</strong> клиента
+      </div>
+    </div>
+
+    <div class="sub-title">🔄 Цикличность диалога</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">♻️</span> Что это и как реагировать</div>
+      <div class="info">Цикличность — когда клиент задаёт вопрос, ответ на который уже был получен несколько раз. Часто клиент понимает ответ, но он его не устраивает, и он ходит «по кругу» в надежде услышать другой.</div>
+      <div class="divider"></div>
+      <div class="two-col">
+        <div class="tip">
+          <strong>✅ Клиент действительно не понимает:</strong><br>
+          Объясни максимально просто. Представь, что общаешься с пожилым родственником. Приведи примеры, аналогии.
+        </div>
+        <div class="note">
+          <strong>📌 Клиент намеренно затягивает:</strong><br>
+          Смени тактику. Используй фразы-помощники.
+        </div>
+      </div>
+      <div class="phrase">[Имя], я понимаю ваше желание получить ответ, который полностью удовлетворит ваши ожидания, но в данном случае мы можем предложить только такой вариант решения проблемы.</div>
+      <div class="phrase">[Имя], понимаю, что сроки могут быть некомфортными для вас, но мы, как банк, тоже ограничены — внешними факторами, такими как законодательство РФ или предписания ЦБ.</div>
+      <div class="divider"></div>
+      <div class="warning">⚠️ Если объяснял не менее двух раз и очевидно, что клиенту ясен ответ, но он продолжает — вежливо завершай:</div>
+      <div class="phrase">К сожалению, наш диалог приобрёл цикличный характер. Если у вас нет других вопросов, вынужден(а) с вами попрощаться. Всего доброго, до свидания!</div>
+    </div>
+
+    <div class="sub-title">⚖️ Угрожает отзывом, ЦБ или судом</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">🏛️</span> Алгоритм</div>
+      <div class="teal-block">Постарайся успокоить клиента. Дай понять, что ты поможешь решить вопрос. <strong>Не говори, что это его право</strong> обращаться в ЦБ, суд или писать отзыв — наша задача сделать так, чтобы клиенты туда не обращались.</div>
+      <ul class="check-list">
+        <li>Ознакомься с ситуацией, дай доступное пояснение</li>
+        <li>Не пытайся переспорить клиента — даже если он не прав</li>
+        <li>Обязательно зарегистрируй запрос по тематике обращения</li>
+        <li>Не оценивай, прав клиент или нет</li>
+        <li>В поле «Подробное описание» укажи про угрозы и суть ситуации</li>
+        <li>Повысь приоритет запроса через работу с обращением по процедуре «Что с обращением»</li>
+      </ul>
+      <div class="phrase">Мы обязательно разберёмся в вашем вопросе и ответим в ближайшее время.</div>
+    </div>
+  </div>
+
+  <!-- ============ СТИЛЬ ОБЩЕНИЯ ============ -->
+  <div class="section" id="style">
+    <div class="section-title">💬 Стиль общения</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🌟</span> Основные принципы</div>
+      <ul class="check-list">
+        <li>Приветствие и прощание — <strong>позитивные и индивидуальные</strong></li>
+        <li>Обращай внимание на <strong>факты и чувства</strong> в сообщении, а не на стиль речи</li>
+        <li>Всегда работай с эмоциями клиента — сочувствие, сопереживание</li>
+        <li>Ищи подход к клиенту, чтобы он был готов слышать тебя</li>
+        <li>Стремись не только решить вопрос, но и <strong>сгладить негативное впечатление</strong></li>
+        <li>Всегда действуем в рамках закона — наши действия регламентированы ЦБ</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🗣️</span> Как говорить</div>
+      <div class="two-col">
+        <div class="tip">
+          <strong>✅ Используй:</strong><br>
+          просто, легко, доступно, возможно, есть решение
+        </div>
+        <div class="forbidden">
+          <strong>🚫 Исключи:</strong><br>
+          сложно, невозможно, к сожалению
+        </div>
+      </div>
+      <div class="divider"></div>
+      <ul class="check-list">
+        <li>Общайся на языке клиента — без сложных банковских терминов</li>
+        <li>Не используй монотонный, безразличный или резкий тон — будь позитивным и энергичным</li>
+        <li>Не используй уменьшительно-ласкательные: «секундочка», «минуточка», «спасибочки»</li>
+        <li>Клиент должен слышать <strong>уверенный голос</strong> специалиста, который знает продукт</li>
+        <li>Используй <strong>фразы-мостики</strong> на этапе выявления потребности</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🙋</span> Обращение по имени</div>
+      <div class="note">📌 Обращайся по Имени/Имени Отчеству не более <strong>2–3 раз</strong> за коммуникацию. Если сомневаешься в произношении — уточни ФИО у клиента.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">📝</span> Процедуры — не дословно</div>
+      <div class="tip">✅ Ничего страшного, если ты будешь отклоняться от формулировки в процедуре. Главное — <strong>не менять смысл</strong>. Если тема сложная и клиент не понял — объясни другими словами или на примерах.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">💡</span> Примеры и аналогии</div>
+      <div class="teal-block">Если клиенту что-то не понятно — подкрепи объяснение примером или проведи аналогию. Хороший пример всегда помогает клиенту воспринять информацию, особенно если он её визуализирует.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🤝</span> Посторонние темы</div>
+      <div class="teal-block">Если клиент спрашивает о чём-то не связанном с банком — можешь поддержать разговор, если время позволяет (например, ждёшь открытия процедуры). Мы не роботы — живое общение сближает с клиентом.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🔊</span> Технические помехи</div>
+      <div class="note">📌 Если клиент жалуется на посторонние шумы технического характера — извинись, при необходимости заведи задачу на проверку телефонии и проинформируй руководителя.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(btn.dataset.section).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>

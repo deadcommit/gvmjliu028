@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СПО и Поствызов</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #FFDD2D;
+  --yellow-light: #FFF6CC;
+  --yellow-soft: #FFFBE6;
+  --gray-dark: #333333;
+  --gray-medium: #5A5A5A;
+  --gray-light: #F5F5F5;
+  --accent-blue: #E8F4FD;
+  --accent-blue-border: #B8DCF0;
+  --accent-green: #E8F8E8;
+  --accent-green-border: #A8D8A8;
+  --accent-orange: #FFF3E0;
+  --accent-orange-border: #FFD0A0;
+  --accent-red: #FFF0F0;
+  --accent-red-border: #FFB8B8;
+  --accent-purple: #F3EEFF;
+  --accent-purple-border: #D4C4F0;
+  --accent-teal: #E6F7F7;
+  --accent-teal-border: #A0D8D8;
+  --white: #FFFFFF;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-hover: 0 4px 20px rgba(0,0,0,0.1);
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #FAFAFA 0%, #F0F0F0 100%);
+  color: var(--gray-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header-wrap {
+  max-width: 900px;
+  margin: 36px auto 0;
+  padding: 0 20px;
+}
+
+.header {
+  background: var(--yellow);
+  border-radius: 18px;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  height: 80px;
+  box-shadow: 0 4px 20px rgba(255, 221, 45, 0.35);
+}
+
+.header-left { flex: 1; }
+.header-divider {
+  width: 1px; height: 40px;
+  background: rgba(0,0,0,0.15);
+  margin: 0 32px; flex-shrink: 0;
+}
+.header-right { text-align: right; }
+
+.header .sector-label {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--gray-medium); margin-bottom: 2px;
+}
+.header h1 {
+  font-size: 22px; font-weight: 800;
+  color: var(--gray-dark); letter-spacing: -0.5px;
+}
+.header .right-title {
+  font-size: 16px; font-weight: 800;
+  color: var(--gray-dark); letter-spacing: -0.3px;
+}
+
+/* ── NAV ── */
+.nav-wrap {
+  max-width: 900px;
+  margin: 10px auto 0;
+  padding: 0 20px;
+  position: sticky;
+  top: 12px;
+  z-index: 99;
+}
+
+.nav {
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.nav-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+}
+
+.nav-btn {
+  padding: 7px 15px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-medium);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+.nav-btn:hover { background: var(--gray-light); color: var(--gray-dark); }
+.nav-btn.active { background: var(--yellow); color: var(--gray-dark); }
+.nav-home {
+  color: var(--gray-dark);
+  text-decoration: none;
+}
+.nav-sep {
+  width: 1px;
+  background: #E0E0E0;
+  margin: 4px 2px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+/* ── CONTAINER ── */
+.container { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; }
+
+.section { display: none; animation: fadeIn 0.35s ease; }
+.section.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-size: 22px; font-weight: 800; margin-bottom: 20px;
+  padding-bottom: 10px; border-bottom: 3px solid var(--yellow); display: inline-block;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--white); border-radius: var(--radius); padding: 20px 22px;
+  margin-bottom: 16px; box-shadow: var(--shadow); border-left: 4px solid var(--yellow);
+  transition: box-shadow 0.25s ease;
+}
+.card:hover { box-shadow: var(--shadow-hover); }
+
+.card-title {
+  font-size: 15px; font-weight: 800; color: var(--gray-dark);
+  margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px;
+}
+.card-title .emoji { flex-shrink: 0; font-size: 18px; }
+
+/* ── БЛОКИ ── */
+.tip {
+  background: var(--accent-green); border: 1px solid var(--accent-green-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; color: #3A7A3A; line-height: 1.7;
+}
+
+.note {
+  background: var(--accent-orange); border: 1px solid var(--accent-orange-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; color: #8B6914; line-height: 1.7;
+}
+
+.info {
+  background: var(--accent-blue); border: 1px solid var(--accent-blue-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; color: #2B6190; line-height: 1.7;
+}
+
+.warning {
+  background: var(--accent-red); border: 1px solid var(--accent-red-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; font-weight: 700; color: #C04040; line-height: 1.7;
+}
+
+.rule-block {
+  background: var(--yellow-soft); border: 2px solid var(--yellow);
+  border-radius: 10px; padding: 16px 18px; margin: 16px 0;
+  font-size: 13.5px; line-height: 1.8;
+}
+.rule-block strong { color: var(--gray-dark); }
+
+.teal-block {
+  background: var(--accent-teal); border: 1px solid var(--accent-teal-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; color: #2B6B6B; line-height: 1.7;
+}
+
+/* ── ФОРМУЛА ── */
+.formula-box {
+  background: #F8F4FF; border: 2px solid var(--accent-purple-border);
+  border-radius: 12px; padding: 16px 20px; margin: 12px 0;
+  font-family: 'Fira Code', monospace; font-size: 14px;
+  color: #4A2A90; line-height: 1.8; text-align: center;
+}
+.formula-caption {
+  font-family: 'Nunito', sans-serif; font-size: 12px;
+  color: var(--gray-medium); font-weight: 700; margin-top: 6px; text-align: center;
+}
+
+/* ── SCENARIO ── */
+.scenario {
+  background: var(--gray-light); border-radius: 10px;
+  padding: 12px 16px; margin: 8px 0; font-size: 13px; line-height: 1.7;
+  border-left: 3px solid #CCCCCC;
+}
+.scenario-good { border-left-color: var(--accent-green-border); }
+.scenario-bad  { border-left-color: var(--accent-red-border); }
+.scenario-title { font-weight: 800; margin-bottom: 4px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray-medium); }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: #E8E8E8; margin: 20px 0; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .header h1 { font-size: 18px; }
+  .card { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header-wrap">
+  <div class="header">
+    <div class="header-left">
+      <div class="sector-label">Сектор обслуживания</div>
+      <h1>Команда Лизы Ивановой</h1>
+    </div>
+    <div class="header-divider"></div>
+    <div class="header-right">
+      <div class="sector-label">Т-Возврат</div>
+      <div class="right-title">📊 СПО и Поствызов</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav" id="nav">
+    <div class="nav-scroll">
+      <a href="index.html" class="nav-btn nav-home">🏠 Главная</a>
+      <span class="nav-sep"></span>
+      <button class="nav-btn active" data-section="post">⏱️ Поствызов</button>
+      <button class="nav-btn" data-section="spo">📊 СПО</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ============ ПОСТВЫЗОВ ============ -->
+  <div class="section active" id="post">
+    <div class="section-title">⏱️ Поствызов</div>
+
+    <div class="rule-block">
+      <strong>⚙️ Как считается:</strong><br>
+      Поствызов считается <strong>автоматически</strong> за весь период — <strong>не</strong> как среднее от ежедневных показателей.
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🧮</span> Формула</div>
+      <div class="formula-box">
+        Поствызов = сумма всего поствызова за период / количество звонков за месяц
+      </div>
+      <div class="formula-caption">Считается с эффектом накопления за весь период</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">⚖️</span> Эффект накопления — что это значит</div>
+      <p style="font-size:13px; color:var(--gray-medium); margin-bottom:12px;">Плохой и хороший дни взаимно сглаживают друг друга — показатель не зависит от одного дня.</p>
+
+      <div class="scenario scenario-bad">
+        <div class="scenario-title">😬 День 1 — много поствызова</div>
+        Мало звонков (сидите в посте) → показатель за этот день высокий
+      </div>
+
+      <div class="scenario scenario-good">
+        <div class="scenario-title">😊 День 2 — мало поствызова</div>
+        Много звонков с низким постом → показатель за этот день низкий
+      </div>
+
+      <div class="tip" style="margin-top:12px;">✅ Два этих дня <strong>сровняются</strong> — итоговый показатель за период будет более-менее хорошим.</div>
+    </div>
+
+    <div class="info">💡 Поствызов не считается как среднее от ежедневных цифр — не переживайте из-за одного «тяжёлого» дня в посте.</div>
+  </div>
+
+  <!-- ============ СПО ============ -->
+  <div class="section" id="spo">
+    <div class="section-title">📊 СПО — Служебное Пользование Оборудованием</div>
+
+    <div class="rule-block">
+      <strong>⚙️ Как считается:</strong><br>
+      СПО считается <strong>автоматически</strong> в течение всего месяца — аналогично поствызову, итоговое среднее за период.
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">⚠️</span> Когда появляется СПО</div>
+      <div class="note">📌 Время служебного начисляется, если вы встаёте <strong>слишком рано в предрежимы</strong> или вас <strong>случайно выкидывает в офлайн</strong>.</div>
+      <p style="font-size:13px; color:var(--gray-medium); margin-top:10px;">Это время фиксируется как «служебное» и в конце периода преобразуется в среднее — так же, как поствызов.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">✅</span> Нет служебного — нет СПО</div>
+      <div class="teal-block">Если служебного нет, СПО = 0, а утяжелитель по мотивации равен <strong>1</strong> — это нейтральное значение, которое <strong>не влияет в плохую сторону</strong> на итоговый показатель.</div>
+      <div class="tip" style="margin-top:8px;">✅ Лучший результат по СПО — просто не допускать лишнего служебного времени.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(btn.dataset.section).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>

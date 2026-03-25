@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Формула зарплаты</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #FFDD2D;
+  --yellow-light: #FFF6CC;
+  --yellow-soft: #FFFBE6;
+  --gray-dark: #333333;
+  --gray-medium: #5A5A5A;
+  --gray-light: #F5F5F5;
+  --accent-blue: #E8F4FD;
+  --accent-blue-border: #B8DCF0;
+  --accent-green: #E8F8E8;
+  --accent-green-border: #A8D8A8;
+  --accent-orange: #FFF3E0;
+  --accent-orange-border: #FFD0A0;
+  --accent-red: #FFF0F0;
+  --accent-red-border: #FFB8B8;
+  --accent-purple: #F3EEFF;
+  --accent-purple-border: #D4C4F0;
+  --accent-teal: #E6F7F7;
+  --accent-teal-border: #A0D8D8;
+  --white: #FFFFFF;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-hover: 0 4px 20px rgba(0,0,0,0.1);
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #FAFAFA 0%, #F0F0F0 100%);
+  color: var(--gray-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header-wrap {
+  max-width: 900px;
+  margin: 36px auto 0;
+  padding: 0 20px;
+}
+
+.header {
+  background: var(--yellow);
+  border-radius: 18px;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  height: 80px;
+  box-shadow: 0 4px 20px rgba(255, 221, 45, 0.35);
+}
+
+.header-left { flex: 1; }
+.header-divider {
+  width: 1px; height: 40px;
+  background: rgba(0,0,0,0.15);
+  margin: 0 32px; flex-shrink: 0;
+}
+.header-right { text-align: right; }
+
+.header .sector-label {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--gray-medium); margin-bottom: 2px;
+}
+.header h1 {
+  font-size: 22px; font-weight: 800;
+  color: var(--gray-dark); letter-spacing: -0.5px;
+}
+.header .right-title {
+  font-size: 16px; font-weight: 800;
+  color: var(--gray-dark); letter-spacing: -0.3px;
+}
+
+/* ── NAV ── */
+.nav-wrap {
+  max-width: 900px;
+  margin: 10px auto 0;
+  padding: 0 20px;
+  position: sticky;
+  top: 12px;
+  z-index: 99;
+}
+
+.nav {
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.nav-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+}
+
+.nav-btn {
+  padding: 7px 15px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-medium);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+.nav-btn:hover { background: var(--gray-light); color: var(--gray-dark); }
+.nav-btn.active { background: var(--yellow); color: var(--gray-dark); }
+.nav-home {
+  color: var(--gray-dark);
+  text-decoration: none;
+}
+.nav-sep {
+  width: 1px;
+  background: #E0E0E0;
+  margin: 4px 2px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+/* ── CONTAINER ── */
+.container { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; }
+
+.section { display: none; animation: fadeIn 0.35s ease; }
+.section.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-size: 22px; font-weight: 800; margin-bottom: 20px;
+  padding-bottom: 10px; border-bottom: 3px solid var(--yellow); display: inline-block;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--white); border-radius: var(--radius); padding: 20px 22px;
+  margin-bottom: 16px; box-shadow: var(--shadow); border-left: 4px solid var(--yellow);
+  transition: box-shadow 0.25s ease;
+}
+.card:hover { box-shadow: var(--shadow-hover); }
+
+.card-title {
+  font-size: 15px; font-weight: 800; color: var(--gray-dark);
+  margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px;
+}
+.card-title .emoji { flex-shrink: 0; font-size: 18px; }
+
+/* ── ТИПОВЫЕ БЛОКИ ── */
+.warning {
+  background: var(--accent-red); border: 1px solid var(--accent-red-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; font-weight: 700; color: #C04040;
+}
+
+.tip {
+  background: var(--accent-green); border: 1px solid var(--accent-green-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; color: #3A7A3A;
+}
+
+.note {
+  background: var(--accent-orange); border: 1px solid var(--accent-orange-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; color: #8B6914;
+}
+
+.info {
+  background: var(--accent-blue); border: 1px solid var(--accent-blue-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; color: #2B6190;
+}
+
+.rule-block {
+  background: var(--yellow-soft); border: 2px solid var(--yellow);
+  border-radius: 10px; padding: 16px 18px; margin: 16px 0;
+  font-size: 13.5px; line-height: 1.7;
+}
+.rule-block strong { color: var(--gray-dark); }
+
+.teal-block {
+  background: var(--accent-teal); border: 1px solid var(--accent-teal-border);
+  border-radius: 10px; padding: 12px 16px; margin: 10px 0;
+  font-size: 13px; color: #2B6B6B; line-height: 1.7;
+}
+
+/* ── ФОРМУЛА ── */
+.formula-box {
+  background: #F8F4FF; border: 2px solid var(--accent-purple-border);
+  border-radius: 12px; padding: 18px 22px; margin: 14px 0;
+  font-family: 'Fira Code', monospace; font-size: 14px;
+  color: #4A2A90; line-height: 2;
+}
+.formula-box .formula-line {
+  display: flex; align-items: baseline; gap: 8px;
+}
+.formula-box .label {
+  font-family: 'Nunito', sans-serif; font-size: 12px;
+  color: var(--gray-medium); font-weight: 700;
+  min-width: 180px; flex-shrink: 0;
+}
+
+/* ── ПЕРЕМЕННЫЕ ── */
+.var-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin: 12px 0;
+}
+.var-item {
+  background: var(--gray-light); border-radius: 10px;
+  padding: 10px 14px; display: flex; align-items: flex-start; gap: 10px;
+}
+.var-key {
+  font-family: 'Fira Code', monospace; font-size: 15px; font-weight: 500;
+  color: #4A2A90; background: #EDE8FF;
+  border-radius: 6px; padding: 1px 8px;
+  flex-shrink: 0;
+}
+.var-desc { font-size: 12.5px; color: var(--gray-medium); font-weight: 600; line-height: 1.4; }
+
+/* ── TIMELINE ── */
+.timeline { margin: 8px 0; }
+.timeline-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 14px 0; border-bottom: 1px solid #F0F0F0;
+}
+.timeline-item:last-child { border-bottom: none; }
+.timeline-date {
+  min-width: 90px; text-align: center; flex-shrink: 0;
+  background: var(--yellow); border-radius: 10px;
+  padding: 6px 10px; font-size: 13px; font-weight: 800;
+  color: var(--gray-dark); line-height: 1.3;
+}
+.timeline-content { font-size: 13px; line-height: 1.6; }
+.timeline-content strong { color: var(--gray-dark); }
+
+/* ── EXAMPLE BOX ── */
+.example {
+  background: #F0F7FF; border-left: 3px solid #B8DCF0;
+  border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 8px 0;
+  font-size: 12.5px; color: #2B6190; line-height: 1.6;
+}
+.example::before { content: '📌 Например: '; font-weight: 700; }
+
+/* ── CHECK LIST ── */
+.check-list { list-style: none; padding: 0; margin: 8px 0; }
+.check-list li {
+  padding: 5px 0 5px 24px; font-size: 13px; position: relative;
+  border-bottom: 1px solid #F0F0F0; line-height: 1.6;
+}
+.check-list li:last-child { border-bottom: none; }
+.check-list li::before {
+  content: '•'; position: absolute; left: 6px;
+  color: var(--yellow); font-weight: 800; font-size: 16px; top: 4px;
+}
+
+/* ── SUB-TITLE ── */
+.sub-title {
+  font-size: 16px; font-weight: 800; margin: 22px 0 12px;
+  color: var(--gray-medium); display: flex; align-items: center; gap: 8px;
+}
+
+/* ── TWO-COL ── */
+.two-col {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin: 10px 0;
+}
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: #E8E8E8; margin: 20px 0; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .two-col { grid-template-columns: 1fr; }
+  .var-grid { grid-template-columns: 1fr; }
+  .header h1 { font-size: 18px; }
+  .card { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header-wrap">
+  <div class="header">
+    <div class="header-left">
+      <div class="sector-label">Сектор обслуживания</div>
+      <h1>Команда Лизы Ивановой</h1>
+    </div>
+    <div class="header-divider"></div>
+    <div class="header-right">
+      <div class="sector-label">Т-Возврат</div>
+      <div class="right-title">💰 Зарплата</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav" id="nav">
+    <div class="nav-scroll">
+      <a href="index.html" class="nav-btn nav-home">🏠 Главная</a>
+      <span class="nav-sep"></span>
+      <button class="nav-btn active" data-section="formula">🧮 Формула</button>
+      <button class="nav-btn" data-section="schedule">📅 Когда приходит</button>
+      <button class="nav-btn" data-section="extra">➕ Доплаты и вычеты</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ============ ФОРМУЛА ============ -->
+  <div class="section active" id="formula">
+    <div class="section-title">🧮 Формула расчёта зарплаты</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">📝</span> Переменные</div>
+      <div class="var-grid">
+        <div class="var-item">
+          <span class="var-key">X</span>
+          <span class="var-desc">Ваш оклад до вычета налога</span>
+        </div>
+        <div class="var-item">
+          <span class="var-key">T</span>
+          <span class="var-desc">Количество проставленных смен в месяце</span>
+        </div>
+        <div class="var-item">
+          <span class="var-key">N</span>
+          <span class="var-desc">Смены, отработанные с <strong>1 по 15 число</strong> включительно</span>
+        </div>
+        <div class="var-item">
+          <span class="var-key">M</span>
+          <span class="var-desc">Смены, отработанные с <strong>16 по 30/31 число</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">⚙️</span> Расчёт</div>
+      <div class="formula-box">
+        <div class="formula-line">
+          <span class="label">Стоимость одной смены:</span>
+          <span>Day = X / T</span>
+        </div>
+        <div class="formula-line">
+          <span class="label">Аванс (17-го числа):</span>
+          <span>Day × N − 13%</span>
+        </div>
+        <div class="formula-line">
+          <span class="label">Зарплата (3-го числа):</span>
+          <span>Day × M − 13%</span>
+        </div>
+      </div>
+      <div class="note">📌 Из каждой выплаты вычитается <strong>13% НДФЛ</strong>.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🗓️</span> Праздничные дни — двойная оплата</div>
+      <div class="tip">✅ Если вы работали в праздничный день — к выплате прибавляется ещё одна сумма <strong>Day</strong>, так как праздничные дни оплачиваются по двойной ставке.</div>
+      <div class="example">работали 1 мая → получаете Day (обычный) + Day (праздничный) = 2 × Day за эту смену</div>
+    </div>
+  </div>
+
+  <!-- ============ КОГДА ПРИХОДИТ ============ -->
+  <div class="section" id="schedule">
+    <div class="section-title">📅 Когда приходит зарплата</div>
+
+    <div class="rule-block">
+      <strong>📌 Запомни:</strong> зарплата приходит <strong>двумя частями</strong> — аванс 17-го и оклад 3-го. Плюс отдельно — премия с 10 по 15 число.
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">📆</span> Расписание выплат</div>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-date">3-е<br>число</div>
+          <div class="timeline-content">
+            <strong>Оклад</strong> за отработанные дни с 16 по 30/31 число <em>прошлого</em> месяца.<br>
+            Если 3-е — выходной, приходит в ближайший рабочий день <strong>раньше</strong> (например, в пятницу).
+            <div class="example">3 февраля придёт зарплата за дни с 16 по 31 января</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">10–15-е<br>число</div>
+          <div class="timeline-content">
+            <strong>Премия</strong> за качество работы в <em>предыдущем</em> месяце.<br>
+            Приходит в рабочий день (не в выходной).
+            <div class="example">в январе пришла премия за показатели за декабрь</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">17-е<br>число</div>
+          <div class="timeline-content">
+            <strong>Аванс</strong> за отработанные дни с 1 по 15 число <em>текущего</em> месяца.<br>
+            Если 17-е — выходной, приходит в ближайший рабочий день <strong>раньше</strong> (например, в пятницу).
+            <div class="example">в начале января все отдыхали → аванс пришёл небольшой</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="info">💡 Если дата выплаты выпадает на выходной — деньги придут в ближайший рабочий день <strong>до</strong> выходного, то есть раньше.</div>
+  </div>
+
+  <!-- ============ ДОПЛАТЫ И ВЫЧЕТЫ ============ -->
+  <div class="section" id="extra">
+    <div class="section-title">➕ Доплаты и вычеты</div>
+
+    <div class="sub-title">🌙 Ночные часы</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">🌙</span> Доплата за ночь</div>
+      <div class="teal-block">Ночные часы — с <strong>22:00 до 06:00</strong> по местному времени. Оплачиваются на <strong>20% больше</strong> обычного.</div>
+      <div class="example">обычный час = 100 ₽ → ночной час = 120 ₽</div>
+      <div class="tip">✅ У тех, кто работает в ночь или ранним утром, аванс/оклад придёт чуть больше, чем выходит по стандартным подсчётам.</div>
+    </div>
+
+    <div class="sub-title">💳 Что идёт в премию</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">💳</span> Дополнительные начисления</div>
+      <ul class="check-list">
+        <li>Продажа <strong>кредитных карт</strong> — начисляется в премию</li>
+        <li><strong>Овертаймы</strong> — также идут в премию</li>
+      </ul>
+    </div>
+
+    <div class="sub-title">📉 Вычеты</div>
+    <div class="card">
+      <div class="card-title"><span class="emoji">📉</span> Дисциплинарные взыскания</div>
+      <div class="warning">⚠️ Дисциплинарные взыскания высчитываются <strong>из премии</strong>, а не из окладной части.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(btn.dataset.section).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>

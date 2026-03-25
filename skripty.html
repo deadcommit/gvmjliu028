@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Скрипты</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #FFDD2D;
+  --yellow-light: #FFF6CC;
+  --yellow-soft: #FFFBE6;
+  --gray-dark: #333333;
+  --gray-medium: #5A5A5A;
+  --gray-light: #F5F5F5;
+  --accent-blue: #E8F4FD;
+  --accent-blue-border: #B8DCF0;
+  --accent-green: #E8F8E8;
+  --accent-green-border: #A8D8A8;
+  --accent-orange: #FFF3E0;
+  --accent-orange-border: #FFD0A0;
+  --accent-red: #FFF0F0;
+  --accent-red-border: #FFB8B8;
+  --accent-purple: #F3EEFF;
+  --accent-purple-border: #D4C4F0;
+  --accent-teal: #E6F7F7;
+  --accent-teal-border: #A0D8D8;
+  --white: #FFFFFF;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-hover: 0 4px 20px rgba(0,0,0,0.1);
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #FAFAFA 0%, #F0F0F0 100%);
+  color: var(--gray-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header-wrap { max-width: 900px; margin: 36px auto 0; padding: 0 20px; }
+.header {
+  background: var(--yellow); border-radius: 18px; padding: 20px 32px;
+  display: flex; align-items: center; height: 80px;
+  box-shadow: 0 4px 20px rgba(255,221,45,0.35);
+}
+.header-left { flex: 1; }
+.header-divider { width: 1px; height: 40px; background: rgba(0,0,0,0.15); margin: 0 32px; flex-shrink: 0; }
+.header-right { text-align: right; }
+.header .sector-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--gray-medium); margin-bottom: 2px; }
+.header h1 { font-size: 22px; font-weight: 800; color: var(--gray-dark); letter-spacing: -0.5px; }
+.header .right-title { font-size: 16px; font-weight: 800; color: var(--gray-dark); letter-spacing: -0.3px; }
+
+/* ── NAV ── */
+.nav-wrap { max-width: 900px; margin: 10px auto 0; padding: 0 20px; position: sticky; top: 12px; z-index: 99; }
+.nav { background: var(--white); border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+.nav-scroll { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; }
+.nav-btn {
+  padding: 7px 15px; border: none; border-radius: 10px; background: transparent;
+  font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700;
+  color: var(--gray-medium); cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all 0.2s ease;
+}
+.nav-btn:hover { background: var(--gray-light); color: var(--gray-dark); }
+.nav-btn.active { background: var(--yellow); color: var(--gray-dark); }
+.nav-home { color: var(--gray-dark); text-decoration: none; }
+.nav-sep { width: 1px; background: #E0E0E0; margin: 4px 2px; flex-shrink: 0; align-self: stretch; }
+
+/* ── CONTAINER ── */
+.container { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; }
+.section { display: none; animation: fadeIn 0.35s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── SECTION TITLE ── */
+.section-title { font-size: 22px; font-weight: 800; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid var(--yellow); display: inline-block; }
+
+/* ── WIP BANNER ── */
+.wip-banner {
+  background: var(--yellow-soft); border: 2px dashed var(--yellow);
+  border-radius: 14px; padding: 20px 24px; margin-bottom: 28px;
+  display: flex; align-items: flex-start; gap: 16px;
+}
+.wip-banner .wip-icon { font-size: 32px; flex-shrink: 0; line-height: 1; }
+.wip-banner .wip-text { flex: 1; }
+.wip-banner .wip-title { font-size: 15px; font-weight: 800; color: var(--gray-dark); margin-bottom: 4px; }
+.wip-banner .wip-desc { font-size: 13px; color: var(--gray-medium); line-height: 1.6; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--white); border-radius: var(--radius); padding: 20px 22px;
+  margin-bottom: 16px; box-shadow: var(--shadow); border-left: 4px solid var(--yellow);
+  transition: box-shadow 0.25s ease;
+}
+.card:hover { box-shadow: var(--shadow-hover); }
+.card-title {
+  font-size: 15px; font-weight: 800; color: var(--gray-dark);
+  margin-bottom: 10px; display: flex; align-items: flex-start; gap: 8px;
+}
+.card-title .emoji { flex-shrink: 0; font-size: 18px; }
+
+/* ── СКРИПТ-БЛОК ── */
+.script-block {
+  background: var(--accent-purple); border: 1px solid var(--accent-purple-border);
+  border-radius: 10px; padding: 14px 16px; margin: 10px 0;
+  font-size: 13.5px; color: #3D2070; line-height: 1.8;
+  position: relative; white-space: pre-line;
+}
+.script-block .script-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1.5px; color: #8060C0; margin-bottom: 6px; display: block;
+  white-space: normal;
+}
+
+/* кнопка копировать */
+.script-block .copy-btn {
+  position: absolute; top: 10px; right: 10px;
+  background: rgba(255,255,255,0.7); border: 1px solid var(--accent-purple-border);
+  border-radius: 7px; padding: 3px 10px; font-size: 11px; font-weight: 700;
+  color: #8060C0; cursor: pointer; font-family: 'Nunito', sans-serif;
+  transition: all 0.2s ease; white-space: nowrap;
+}
+.script-block .copy-btn:hover { background: #fff; }
+.script-block .copy-btn.copied { background: var(--accent-green); border-color: var(--accent-green-border); color: #3A7A3A; }
+
+/* ── ТЭГИ ── */
+.tag {
+  display: inline-block; padding: 2px 10px; border-radius: 10px;
+  font-size: 11px; font-weight: 700; margin: 2px 3px 8px 0;
+}
+.tag-call  { background: #E8F4FD; color: #2B6190; }
+.tag-chat  { background: var(--accent-green); color: #3A7A3A; }
+.tag-both  { background: var(--yellow-light); color: #7A6000; }
+
+/* ── NOTE / WARNING ── */
+.note { background: var(--accent-orange); border: 1px solid var(--accent-orange-border); border-radius: 10px; padding: 12px 16px; margin: 0 0 10px; font-size: 13px; color: #8B6914; line-height: 1.7; }
+.warning { background: var(--accent-red); border: 1px solid var(--accent-red-border); border-radius: 10px; padding: 12px 16px; margin: 0 0 10px; font-size: 13px; color: #A03030; line-height: 1.7; font-weight: 700; }
+
+/* ── SUB-TITLE ── */
+.sub-title { font-size: 16px; font-weight: 800; margin: 28px 0 12px; color: var(--gray-medium); display: flex; align-items: center; gap: 8px; }
+.sub-title:first-of-type { margin-top: 0; }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: #E8E8E8; margin: 20px 0; }
+
+@media (max-width: 600px) {
+  .header h1 { font-size: 18px; }
+  .card { padding: 16px; }
+  .wip-banner { flex-direction: column; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header-wrap">
+  <div class="header">
+    <div class="header-left">
+      <div class="sector-label">Сектор обслуживания</div>
+      <h1>Команда Лизы Ивановой</h1>
+    </div>
+    <div class="header-divider"></div>
+    <div class="header-right">
+      <div class="sector-label">Т-Возврат</div>
+      <div class="right-title">🗣️ Скрипты</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav" id="nav">
+    <div class="nav-scroll">
+      <a href="index.html" class="nav-btn nav-home">🏠 Главная</a>
+      <span class="nav-sep"></span>
+      <button class="nav-btn active" data-section="chats">💬 Чаты</button>
+      <button class="nav-btn" data-section="calls">📞 Звонки</button>
+      <button class="nav-btn" data-section="hard">🔥 Сложные ситуации</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ============ ЧАТЫ ============ -->
+  <div class="section active" id="chats">
+    <div class="section-title">💬 Скрипты для чатов</div>
+
+    <!-- ОЖИДАНИЕ -->
+    <div class="sub-title">⏳ Ожидание</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">⏳</span> Задержка ответа</div>
+      <span class="tag tag-chat">💬 Чат</span>
+      <div class="warning">❌ Нельзя писать «много обращений» / «повышенное количество обращений» — вызывает негатив</div>
+      <div class="script-block">
+        <span class="script-label">Уже разбираюсь</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Простите за ожидание, я уже занимаюсь вашим вопросом, пожалуйста ожидайте.</div>
+      <div class="script-block">
+        <span class="script-label">Возвращаемся к клиенту</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Спасибо, что подождали!</div>
+    </div>
+
+    <!-- МЯГКИЕ ФРАЗЫ -->
+    <div class="sub-title">💛 Мягкие фразы / Эмпатия</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">💛</span> Универсальные смягчители</div>
+      <span class="tag tag-both">📞💬 Оба канала</span>
+      <div class="note">Используй для снижения напряжённости. Одна-две фразы за диалог — не больше, иначе выглядит как шаблон.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Согласен, что вопросы, связанные с финансами, всегда крайне важны и требуют особого внимания.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Понимаю ваше недовольство и желание разобраться в ситуации.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Ни в коем случае не хотели вас расстроить или доставить неудобства. Понимаю, что ситуация вызывает у вас недовольство.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Я искренне понимаю, что вам важно сейчас решить свой вопрос, и что для вас важно сделать это как можно быстрее. Я сделаю всё, чтобы вам помочь.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Я вас понимаю: меня бы эта проблема тоже сильно разозлила. Я хочу помочь вам решить её. Мне не всё равно и мне очень жаль, что такое произошло.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>По-человечески понимаю ваше желание вернуть списания, вопрос контроля финансов действительно важен.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Понимаю, как важен вопрос контроля финансов. На вашем месте тоже хотел бы понимать причины списания.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Понимаю, как важно, чтобы все платежи были успешны. На вашем месте тоже бы переживал.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Согласен, что важно, чтобы банк мог защищать операции. Сохранность и безопасность средств клиентов — одна из главных наших ценностей.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Прискорбно, что у вас сложилось мнение, будто мы не хотим вас понять. Это не так — мы всегда стремимся понять каждого клиента и уделяем внимание каждому вопросу.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Понимаю ваше желание вернуть деньги. Ни в коем случае не хотели испортить вам праздник.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Понимаю, как важно иметь возможность пользоваться деньгами. После блокировки карту мы вам перевыпустим.
+Новой картой до получения на руки вы сможете пользоваться как виртуальной. Операции в приложении и личном кабинете будут доступны.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Понимаю ваше желание решить вопрос быстрее, мы тоже к этому стремимся. Однако оспаривание операции — непростой процесс, в котором задействован не только наш банк, но также организация, в которой была совершена операция, обслуживающий эту организацию банк и платежная система.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Весьма прискорбно, что вы пришли к такому мнению. Мы ценим каждого клиента и стараемся отвечать без использования заготовленных текстов или шаблонов, чтобы учесть особенности каждого диалога.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>У нас нет цели дать вам отговорку, мы лишь поясняем, почему некоторые процессы могут занимать больше времени, чем вы рассчитывали. При этом со своей стороны мы стараемся помочь всем клиентам как можно оперативнее. Однако наши возможности небезграничны, поэтому иногда приходится ждать ответ от других участников процесса оспаривания.</div>
+      <div class="script-block">
+        <span class="script-label">Сбой по СБП / задержка</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Извините за ожидание. Понимаю, как неприятно оказаться в такой ситуации. К сожалению, работа СБП включает процессы, которые выходят за рамки одного банка, и сбои могут происходить там, где мы не можем напрямую управлять.</div>
+    </div>
+
+    <!-- ПОДПИСКИ -->
+    <div class="sub-title">🔔 Подписки</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🔍</span> Нет подписок — базовый ответ</div>
+      <span class="tag tag-chat">💬 Чат</span>
+      <div class="warning">⚠️ Сначала проверяем процедурами: Умная камера и T-Pay!</div>
+      <div class="script-block">
+        <span class="script-label">Нет активных подписок банка</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Здравствуйте, [ИО]. Активных подписок внутри банка у вас нет. Подписки на внешние сервисы мы, к сожалению, не можем видеть.</div>
+      <div class="script-block">
+        <span class="script-label">Нет привязок по СБП</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Согласен, что вопросы, связанные с финансами, всегда крайне важны и требуют особого внимания.
+
+У вас нет активных привязок по СБП.
+К сожалению, сторонние подписки через банк не видит и отключить технически невозможно. Подписку стороннего сервиса можно отключить только по обращению в сервис, в котором эта подписка была подключена.</div>
+      <div class="script-block">
+        <span class="script-label">Наших подписок нет — с уточнением</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>У вас не подключена ни одна подписка со стороны банка.
+Но если вас интересуют подписки, подключенные напрямую на стороннем сервисе, узнать информацию о них и отключить такую подписку можно только напрямую на стороннем сервисе.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">📱</span> Как проверить сторонние подписки</div>
+      <span class="tag tag-chat">💬 Чат</span>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Проверить сторонние подписки можно в разделе «Финздоровье». При наличии данного раздела в приложении найти его можно через поисковую строку на главной странице.
+
+В данном разделе есть отдельная плашка «Подписки», в которой будут указаны подписки на сторонних сервисах.
+
+Обратите внимание, что там могут быть не все подписки. На основе прошлых трат мы пытаемся определить, на что вы подписаны. То есть система находит похожие на подписки списания и отображает их в данном разделе.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">⚡</span> T-Pay — подписка привязана к счёту</div>
+      <span class="tag tag-chat">💬 Чат</span>
+      <div class="note">Если подключение через T-Pay — блокировка карты не поможет, привязан счёт.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Также чтобы полностью предотвратить будущие списания, рекомендуем вам обратиться в сам сервис подписки и отключить её, т.к. если подключение было с помощью T-Pay, то списания не прекратятся, т.к. привязывается не карта, а счёт.
+
+Если у них не получится отключить её, свяжитесь с нами, чтобы мы передали обращение. Коллеги проверят, можно ли связаться с сервисом и отключить подписку.
+
+Если нет — закроем счёт. К сожалению, это пока единственный способ отменить подписку, оформленную через T-Pay.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🌟</span> Подписка Pro — клиент говорит «не подключал»</div>
+      <span class="tag tag-chat">💬 Чат</span>
+      <div class="script-block">
+        <span class="script-label">Объяснение</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Нам очень важно, чтобы вы пользовались нашими продуктами и сервисами с удовольствием и комфортом.
+Понимаю, что списание за сервис подписки стало для вас неожиданным.
+
+Поверьте, мы всегда делаем всё возможное, чтобы предупредить об услуге. Дополнительные сервисы подключаются только с вашего согласия.
+
+Когда вы выбираете подписку в рамках повышенной категории, она подключается сразу автоматически, так как при выборе вы даёте согласие на подключение.</div>
+      <div class="script-block">
+        <span class="script-label">Что даёт подписка Pro — 299 ₽/мес или 1 990 ₽/год</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Про — это наша подписка. Стоимость — 299 рублей. При годовом плане — 1 990 ₽ в год.
+
+Сейчас расскажу подробнее, что она даёт:
+
+🔹 Бесплатное обслуживание по дебетовым картам (бесплатно для карт с обслуживанием 99 ₽ в месяц; 50% скидка по картам с обслуживанием больше 99 ₽ в месяц).
+По кредитным картам: бесплатно для карт с обслуживанием до 590 ₽ в год; 50% скидка по картам с обслуживанием больше 590 ₽ в год. Преимущество не распространяется на премиальные карты.
+
+🔹 Услуга «Оповещения об операциях» — бесплатна.
+
+🔹 Увеличенный кэшбэк — 5 000 ₽ за расчётный период.
+
+🔹 Увеличенный лимит на переводы по номеру карты на 50 000 ₽.
+
+🔹 8 категорий повышенного кэшбэка (из 8 любые 4 на выбор).
+
+🔹 Увеличенный процент по накопительному счёту.
+
+🔹 Бонусы в Т-Путешествиях, Т-Мобайле и Т-Страховании.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🎯</span> Яндекс — отключили СБП, но карта ещё привязана</div>
+      <span class="tag tag-chat">💬 Чат</span>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Отключили быструю оплату по СБП в сервисах Яндекса. Однако, если ранее в Яндексе вы привязывали карту, плата за подписку может списываться с карты.
+
+К сожалению, сторонние подписки через банк отключить технически невозможно. Подписку стороннего сервиса можно отключить только по обращению в сервис, в котором эта подписка была подключена.
+
+В открытых источниках нашёл для вас инструкцию от Яндекса:
+https://yandex.ru/support/plus-ru/ru/manage#cancel-subscription
+
+Так как подписка в Яндексе пока не отключена, рекомендуем на всякий случай заморозить карту.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🎮</span> GameSport — отключить подписку</div>
+      <span class="tag tag-chat">💬 Чат</span>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>К сожалению, сторонние подписки через банк отключить технически невозможно. Подписку стороннего сервиса можно отключить только по обращению в сервис, в котором эта подписка была подключена.
+
+В открытых источниках нашёл для вас контакты поддержки GameSport:
+— Телефон: +7 812 458-33-00
+— Почта: support@gamesport.com
+— Telegram: https://t.me/GameSportSupportBot
+— Онлайн-чат на сайте: https://gamesport.com/
+— ВКонтакте: https://vk.com/im?sel=-196561521</div>
+    </div>
+
+    <!-- ПЕРЕВОДЫ И ПЛАТЕЖИ -->
+    <div class="sub-title">💸 Переводы и платежи</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🏛️</span> Оплата через Госуслуги</div>
+      <span class="tag tag-chat">💬 Чат</span>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Операция совершена через Госуслуги с зачислением денежных средств на единый казначейский счёт. Перевод успешно выполнен. Иногда информация об оплате у конечного получателя обновляется с задержкой.
+
+Если вы совершили операцию по ошибке или ожидаете возврат, рекомендуем обратиться к получателю денежных средств для решения вопроса. К сожалению, платёжная система не позволяет оспаривать такие операции, но на сайте Госуслуг вы можете ознакомиться с инструкцией, как вернуть платёж, или обратиться в их службу поддержки:
+https://www.gosuslugi.ru/help/faq/subcategory/about_gosuslugi/payment</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">⏱️</span> Перевод долго в обработке</div>
+      <span class="tag tag-both">📞💬 Оба канала</span>
+      <div class="note">Использовать только когда клиент не просит отменить — просто интересуется статусом.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>На процесс авторизации мы повлиять никак не можем, также как и сказать, сколько времени она займёт. Авторизация может длиться от нескольких минут до нескольких дней.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🔄</span> Возврат по операции</div>
+      <span class="tag tag-chat">💬 Чат</span>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Обычно деньги приходят на счёт в течение 2—3 дней после оформления возврата, но может быть и дольше — зависит от магазина.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">👤</span> Ошибочный перевод — клиент знает получателя</div>
+      <span class="tag tag-chat">💬 Чат</span>
+      <div class="script-block">
+        <span class="script-label">Получатель клиента банка — попросить обратиться</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Если вы знаете получателя, то рекомендую ему обратиться на горячую линию для решения данного вопроса.
+
+Связаться с нами можно по номеру 8 800 234 55 20 для звонков по России, звонок бесплатный.
+Если находитесь за границей, наберите номер +7 495 645-59-19. Плата по тарифу оператора.</div>
+      <div class="script-block">
+        <span class="script-label">У получателя нет приложения</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Получатель, если у него нет приложения, может обратиться к нам по телефону (наш номер: 8 800 555 10 10) или в чате на сайте. Чат находится в правом нижнем углу раздела «Контакты»: https://www.tbank.ru/contacts/?openChat
+Коллеги найдут карточку клиента и постараются помочь с возвратом.</div>
+      <div class="script-block">
+        <span class="script-label">Правовая позиция (если клиент давит)</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Вопрос о возврате зачисленного перевода решается отправителем и получателем, без участия банка — об этом написано в п. 1.27. Положения Банка России от 29.06.2021 № 762-П «О правилах осуществления перевода денежных средств».
+
+Банк может связаться с получателем и предложить отдать деньги добровольно, но заставить его вернуть их или списать без согласия — нет.
+
+Также вы можете написать заявление в полицию, по закону получатель должен вернуть деньги — об этом написано в ст. 1102 ГК РФ «Обязанность возвратить неосновательное обогащение».</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">⚡</span> Что такое подписка СБП</div>
+      <span class="tag tag-chat">💬 Чат</span>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Подписка СБП — это удобная опция, которую можно подключить как в момент покупки, так и просто для будущих списаний. Если выбрать на используемом сервисе оплату через Систему быстрых платежей и активировать подписку, в следующий раз не нужно будет заходить в банковское приложение, вводить реквизиты, сканировать QR-код. В установленный период средства спишутся с привязанного счёта.</div>
+    </div>
+
+    <!-- ТАРИФЫ И УСЛУГИ -->
+    <div class="sub-title">💳 Тарифы и услуги</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">💳</span> Плата за обслуживание — Тариф 3.0</div>
+      <span class="tag tag-chat">💬 Чат</span>
+      <div class="warning">⚠️ Обязательно проверяй тариф клиента перед отправкой!</div>
+      <div class="script-block">
+        <span class="script-label">Что входит в обслуживание</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Обслуживание включает в себя комплекс услуг банка: выпуск, перевыпуск и блокировка карт, формирование и исполнение распоряжений на совершение операций, доступ к средствам дистанционного банкинга, предоставление услуг по снятию и внесению наличных, оплаты покупок и т.д.
+
+Информация об услуге и условиях обслуживания содержится в вашем тарифе, описание которого вы получали на встрече.
+Также вы в любой момент можете ознакомиться с ним в мобильном приложении и на сайте в личном кабинете.
+
+Мы со своей стороны всегда готовы помочь вам с ответом на вопросы, касаемые наших банковских продуктов.
+
+По вашему Тарифу предусмотрено платное обслуживание — 99 ₽ за расчётный период.
+
+Ссылка на Тариф: https://cdn.tbank.ru/static/documents/eda09d25-ffc6-470a-8d0b-59743697b148.pdf</div>
+      <div class="script-block">
+        <span class="script-label">Условия бесплатного обслуживания</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Обслуживание будет бесплатным, если выполнено одно из условий:
+
+✅ Оформлена подписка Pro. Она также даёт бесплатные оповещения, увеличивает доход по накопительным счетам и повышает лимит кэшбэка. Стоимость подписки — 299 ₽ в месяц.
+
+✅ Подключён сервис Premium. Кроме бесплатного обслуживания и оповещений, премиальный сервис даёт бесплатные посещения бизнес-залов аэропортов по всему миру, страховку путешественника.
+
+✅ На счетах хранится 50 000 ₽ или больше. Обслуживание будет бесплатным, если в расчётном периоде каждый день на ваших счетах было в сумме минимум 50 000 ₽. Учитываются деньги на счёте карты Black, вкладах, накопительных и брокерских счетах.
+
+✅ У вас есть кредит в Т-Банке, который зачислили на карту Black. После закрытия кредита обслуживание карты снова станет платным — по условиям тарифа.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🔔</span> Оповещение об операциях</div>
+      <span class="tag tag-chat">💬 Чат</span>
+      <div class="script-block">
+        <span class="script-label">Что это такое</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Оповещение об операциях — платная услуга, которая помогает вам контролировать ваши расходы. После каждой операции отправляем вам пуш через приложение Т-Банка или СМС на контактный номер.</div>
+      <div class="script-block">
+        <span class="script-label">Как подключается автоматически</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Услуга «Оповещения об операциях» подключается автоматически, если при получении карты и подписании договора не поставить галочку на её отключение. На встрече вы можете ознакомиться с полными условиями договора и сразу отключить услуги, которые вам не нужны.
+Также при выпуске/перевыпуске карты в личном кабинете/мобильном приложении, если не отказаться от услуги, она будет подключена автоматически.
+Если услуга в расчётном периоде действовала хотя бы один день, даже неполный, плату спишем в дату выписки.</div>
+      <div class="script-block">
+        <span class="script-label">Стоимость</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Если мобильный оператор контактного номера Т-Мобайл — размер платы 59 ₽ за расчётный период.
+Если любой другой — 99 ₽ за расчётный период.
+С подпиской Pro или сервисом Premium и Private — услуга остаётся бесплатной.</div>
+    </div>
+
+    <!-- СПЕЦ ИНФО -->
+    <div class="sub-title">📬 Спец инфо</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">✉️</span> Отправить письмо по Почте России</div>
+      <span class="tag tag-chat">💬 Чат</span>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Для рассмотрения обращения вам нужно отправить нам письмо по Почте России.
+
+В письме нужно подробно описать причины оспаривания, указать операции и приложить подтверждающие документы.
+
+Адрес:
+ул. Хуторская 2-я, д. 38А, стр. 26, Москва, 127287</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">📞</span> Телефоны банка</div>
+      <span class="tag tag-both">📞💬 Оба канала</span>
+      <div class="script-block">
+        <span class="script-label">Горячая линия (основная)</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Связаться с нами можно по номеру 8 800 234 55 20 для звонков по России, звонок бесплатный.
+Если находитесь за границей, наберите номер +7 495 645-59-19. Плата по тарифу оператора.</div>
+      <div class="script-block">
+        <span class="script-label">Поддержка (для получателей без приложения)</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Связаться с нами можно по телефону 8 800 555 10 10 для звонков по России, звонок бесплатный.
+Или в чате на сайте: https://www.tbank.ru/contacts/?openChat</div>
+    </div>
+
+  </div>
+
+  <!-- ============ ЗВОНКИ ============ -->
+  <div class="section" id="calls">
+    <div class="section-title">📞 Скрипты для звонков</div>
+
+    <div class="wip-banner">
+      <div class="wip-icon">🚧</div>
+      <div class="wip-text">
+        <div class="wip-title">Раздел в разработке</div>
+        <div class="wip-desc">Здесь будут скрипты для звонков. Ниже — базовые примеры. Наполнение будет добавляться по мере готовности.</div>
+      </div>
+    </div>
+
+    <div class="sub-title">👋 Приветствие</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🟢</span> Контакт подгрузился — есть саммари</div>
+      <span class="tag tag-call">📞 Звонок</span>
+      <div class="script-block">
+        <span class="script-label">Вариант 1</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Меня зовут [Имя], здравствуйте. У вас вопрос по [зачитать вопрос из саммари].</div>
+      <div class="script-block">
+        <span class="script-label">Вариант 2</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Меня зовут [Имя], здравствуйте. Вы хотели [зачитать вопрос из саммари].</div>
+    </div>
+
+    <div class="sub-title">⏸️ Завешивание</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">⏸️</span> Уходим на hold</div>
+      <span class="tag tag-call">📞 Звонок</span>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Мне потребуется ещё немного времени, оставайтесь, пожалуйста, на линии.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🔙</span> Возвращаемся с hold</div>
+      <span class="tag tag-call">📞 Звонок</span>
+      <div class="script-block">
+        <span class="script-label">Вариант 1</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Я разобрался, сейчас всё расскажу…</div>
+      <div class="script-block">
+        <span class="script-label">Вариант 2</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Проверил операции, сейчас поясню…</div>
+    </div>
+
+    <div class="sub-title">👋 Прощание</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">✅</span> Завершение звонка</div>
+      <span class="tag tag-call">📞 Звонок</span>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Рад был помочь, всего доброго!</div>
+    </div>
+
+  </div>
+
+  <!-- ============ СЛОЖНЫЕ СИТУАЦИИ ============ -->
+  <div class="section" id="hard">
+    <div class="section-title">🔥 Сложные ситуации</div>
+
+    <div class="sub-title">😤 Работа с негативом</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🛠️</span> Клиент грубит — первое предупреждение</div>
+      <span class="tag tag-both">📞💬 Оба канала</span>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>[ИО], давайте во всём разберёмся. Только, пожалуйста, давайте будем общаться вежливо. Иначе мне придётся закончить диалог, а я не смогу помочь.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🚫</span> Завершение диалога</div>
+      <span class="tag tag-both">📞💬 Оба канала</span>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Не могу продолжать диалог в таком тоне, всего доброго.</div>
+    </div>
+
+    <div class="sub-title">🔒 Переключение на фрод</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">🔒</span> После переключения — что сказать клиенту</div>
+      <span class="tag tag-both">📞💬 Оба канала</span>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Информацию передал(-а) коллегам, сейчас с вами должны связаться по контактному номеру телефона.
+Чтобы до вас могли дозвониться, проверьте в своём телефоне, подключён ли у вас Антиспам, а также имеется ли переадресация на голосовую почту. Если данные функции подключены, то дозвониться до вас мы не сможем.
+
+Если с вами не свяжутся в течение 5 минут, то в таком случае можете позвонить в банк в любое удобное время.
+
+Если находитесь в России, позвоните по номеру 8 800 234‑55‑20. Звонок бесплатный.
+Если находитесь за границей, наберите номер +7 495 645-59-19. Плата по тарифу оператора.
+Также можно позвонить из мобильного приложения: в разделе «Еще» выберите «Связаться с банком».</div>
+    </div>
+
+    <div class="sub-title">⚖️ Окончательное решение по обращению</div>
+
+    <div class="card">
+      <div class="card-title"><span class="emoji">⚖️</span> Принято окончательное решение — тариф/оповещения</div>
+      <span class="tag tag-chat">💬 Чат</span>
+      <div class="note">Используется когда по обращению уже вынесено окончательное решение и пересмотр невозможен.</div>
+      <div class="script-block">
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>По-человечески понимаю ваше желание вернуть списания, вопрос контроля финансов действительно важен.
+
+Как вижу, по вашему обращению было принято окончательное решение, поэтому пересмотреть его нельзя. Вернуть списания мы не сможем.
+
+Услуга подключается автоматически, если при подписании на встрече документов, с которыми вы предварительно ознакомились, вы не проставили отказ. Среди документов также была распечатка Тарифа: https://acdn.tinkoff.ru/static/documents/eda09d25-ffc6-470a-8d0b-59743697b148.pdf
+Об услуге вы были проинформированы текстом документа.
+
+С условиями вы можете ознакомиться до того, как начнёте пользоваться картой. Если какие-то условия не совсем понятны, вы всегда можете обратиться за помощью в поддержку в чате, по телефону или написать нам письмо на электронную почту.
+
+У вас, как вижу, отказ не был проставлен, услуга была подключена, поэтому плата списалась.</div>
+      <div class="script-block">
+        <span class="script-label">Ссылка на УКБО (при необходимости)</span>
+        <button class="copy-btn" onclick="copyScript(this)">Копировать</button>Тарифный план является полноценной частью договора. Подписывая договор с банком, вы также соглашаетесь с Тарифом.
+
+Дополнительно напомню, что согласно пункту 7.2.5. (стр. 29) УКБО (условия комплексного банковского обслуживания) вы обязаны:
+— контролировать все операции по вашему картсчёту;
+— в случае несогласия с каким-либо списанием уведомить банк об этом в течение 30 календарных дней с даты выписки, в которой было это списание. В противном случае вы подтверждаете согласие со списаниями.
+
+Ссылка на УКБО: https://cdn.tbank.ru/static/documents/f30e809e-62ba-4610-8168-88316c851c1f.pdf</div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(btn.dataset.section).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+function copyScript(btn) {
+  const block = btn.closest('.script-block');
+  const clone = block.cloneNode(true);
+  clone.querySelectorAll('.script-label, .copy-btn').forEach(el => el.remove());
+  // Сохраняем переносы строк из white-space: pre-line
+  clone.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+  const text = clone.textContent.trim().replace(/\n{3,}/g, '\n\n');
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Скопировано';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Копировать';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чек-листы и тренажёры</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #FFDD2D;
+  --yellow-light: #FFF6CC;
+  --yellow-soft: #FFFBE6;
+  --gray-dark: #333333;
+  --gray-medium: #5A5A5A;
+  --gray-light: #F5F5F5;
+  --accent-blue: #E8F4FD;
+  --accent-blue-border: #B8DCF0;
+  --accent-green: #E8F8E8;
+  --accent-green-border: #A8D8A8;
+  --accent-orange: #FFF3E0;
+  --accent-orange-border: #FFD0A0;
+  --accent-red: #FFF0F0;
+  --accent-red-border: #FFB8B8;
+  --accent-purple: #F3EEFF;
+  --accent-purple-border: #D4C4F0;
+  --accent-teal: #E6F7F7;
+  --accent-teal-border: #A0D8D8;
+  --white: #FFFFFF;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-hover: 0 4px 20px rgba(0,0,0,0.1);
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #FAFAFA 0%, #F0F0F0 100%);
+  color: var(--gray-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header-wrap { max-width: 900px; margin: 36px auto 0; padding: 0 20px; }
+.header {
+  background: var(--yellow); border-radius: 18px; padding: 20px 32px;
+  display: flex; align-items: center; height: 80px;
+  box-shadow: 0 4px 20px rgba(255,221,45,0.35);
+}
+.header-left { flex: 1; }
+.header-divider { width: 1px; height: 40px; background: rgba(0,0,0,0.15); margin: 0 32px; flex-shrink: 0; }
+.header-right { text-align: right; }
+.header .sector-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--gray-medium); margin-bottom: 2px; }
+.header h1 { font-size: 22px; font-weight: 800; color: var(--gray-dark); letter-spacing: -0.5px; }
+.header .right-title { font-size: 16px; font-weight: 800; color: var(--gray-dark); letter-spacing: -0.3px; }
+
+/* ── NAV ── */
+.nav-wrap { max-width: 900px; margin: 10px auto 0; padding: 0 20px; position: sticky; top: 12px; z-index: 99; }
+.nav { background: var(--white); border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+.nav-scroll { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; }
+.nav-btn {
+  padding: 7px 15px; border: none; border-radius: 10px; background: transparent;
+  font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700;
+  color: var(--gray-medium); cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: all 0.2s ease;
+}
+.nav-btn:hover { background: var(--gray-light); color: var(--gray-dark); }
+.nav-btn.active { background: var(--yellow); color: var(--gray-dark); }
+.nav-home { color: var(--gray-dark); text-decoration: none; }
+.nav-sep { width: 1px; background: #E0E0E0; margin: 4px 2px; flex-shrink: 0; align-self: stretch; }
+
+/* ── CONTAINER ── */
+.container { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; }
+.section { display: none; animation: fadeIn 0.35s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── SECTION TITLE ── */
+.section-title { font-size: 22px; font-weight: 800; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid var(--yellow); display: inline-block; }
+
+/* ── SUB-TITLE ── */
+.sub-title { font-size: 16px; font-weight: 800; margin: 28px 0 12px; color: var(--gray-medium); display: flex; align-items: center; gap: 8px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--white); border-radius: var(--radius); padding: 20px 22px;
+  margin-bottom: 16px; box-shadow: var(--shadow); border-left: 4px solid var(--yellow);
+}
+.card-title {
+  font-size: 15px; font-weight: 800; color: var(--gray-dark);
+  margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+}
+.card-reset {
+  margin-left: auto; font-size: 11px; font-weight: 700; color: var(--gray-medium);
+  background: var(--gray-light); border: none; border-radius: 7px; padding: 3px 10px;
+  cursor: pointer; font-family: 'Nunito', sans-serif; transition: all 0.2s;
+}
+.card-reset:hover { background: #E8E8E8; color: var(--gray-dark); }
+
+/* ── ИНФО-БЛОКИ ── */
+.note { background: var(--accent-orange); border: 1px solid var(--accent-orange-border); border-radius: 10px; padding: 12px 16px; margin: 10px 0; font-size: 13px; color: #8B6914; line-height: 1.7; }
+.warning { background: var(--accent-red); border: 1px solid var(--accent-red-border); border-radius: 10px; padding: 12px 16px; margin: 10px 0; font-size: 13px; color: #A03030; line-height: 1.7; font-weight: 700; }
+.info { background: var(--accent-blue); border: 1px solid var(--accent-blue-border); border-radius: 10px; padding: 12px 16px; margin: 10px 0; font-size: 13px; color: #2B5F8A; line-height: 1.7; }
+.tip { background: var(--accent-green); border: 1px solid var(--accent-green-border); border-radius: 10px; padding: 12px 16px; margin: 10px 0; font-size: 13px; color: #3A7A3A; line-height: 1.7; }
+
+/* ── ЧЕКБОКСЫ ── */
+.checklist-step {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 10px; border-radius: 8px; margin: 4px 0;
+  transition: background 0.15s;
+}
+.checklist-step:hover { background: var(--gray-light); }
+.checklist-step input[type="checkbox"] {
+  width: 17px; height: 17px; flex-shrink: 0; margin-top: 2px;
+  accent-color: var(--gray-dark); cursor: pointer;
+}
+.checklist-step label {
+  font-size: 13.5px; font-weight: 600; cursor: pointer; line-height: 1.5;
+}
+.checklist-step input:checked ~ label { text-decoration: line-through; color: #AAAAAA; }
+
+/* Не является мошенничеством */
+.not-fraud-list { margin: 8px 0; }
+.not-fraud-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 6px 10px; border-radius: 8px; margin: 2px 0;
+}
+.not-fraud-item span { font-size: 13px; color: var(--gray-medium); font-style: italic; }
+
+/* Радио-кнопки */
+.radio-step {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 10px; border-radius: 8px; margin: 4px 0;
+  transition: background 0.15s;
+}
+.radio-step:hover { background: var(--gray-light); }
+.radio-step input[type="radio"] { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; accent-color: var(--gray-dark); cursor: pointer; }
+.radio-step label { font-size: 13.5px; font-weight: 600; cursor: pointer; line-height: 1.5; }
+.radio-sub { margin-left: 38px; padding: 10px 12px; background: var(--gray-light); border-radius: 8px; margin-top: 6px; display: none; }
+.radio-sub.visible { display: block; }
+.radio-sub .checklist-step { padding: 4px 6px; }
+
+/* ── РАСКРЫВАЕМЫЕ ДЕТАЛИ ── */
+.details-toggle {
+  font-size: 11px; font-weight: 700; color: #2B6190; cursor: pointer;
+  text-decoration: underline; text-decoration-style: dotted; margin-left: 6px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.details-toggle:hover { color: var(--gray-dark); }
+.step-details {
+  display: none; background: var(--accent-blue); border: 1px solid var(--accent-blue-border);
+  border-radius: 10px; padding: 12px 16px; margin: 6px 0 4px 36px; font-size: 13px; color: #1A4A70;
+  line-height: 1.7;
+}
+.step-details ol, .step-details ul { padding-left: 18px; margin-top: 6px; }
+.step-details li { margin: 4px 0; }
+.step-details strong { color: var(--gray-dark); }
+
+/* ── ПЕРЕКЛЮЧАТЕЛЬ ТИПА ПОДПИСКИ ── */
+.type-selector { display: flex; gap: 12px; margin-bottom: 20px; }
+.type-btn {
+  flex: 1; padding: 14px 16px; border: 2px solid #E0E0E0; border-radius: 12px;
+  background: var(--white); font-family: 'Nunito', sans-serif; font-size: 14px;
+  font-weight: 700; cursor: pointer; transition: all 0.2s; text-align: center; color: var(--gray-medium);
+}
+.type-btn:hover { border-color: var(--yellow); background: var(--yellow-soft); }
+.type-btn.active { border-color: var(--gray-dark); background: var(--yellow); color: var(--gray-dark); }
+.type-btn .type-icon { font-size: 24px; display: block; margin-bottom: 4px; }
+
+/* ── РАЗДЕЛИТЕЛЬ ── */
+.divider { height: 1px; background: #E8E8E8; margin: 20px 0; }
+
+/* ── СИТУАЦИИ (Реакции на клиента) ── */
+.search-wrap { margin-bottom: 16px; }
+.search-input {
+  width: 100%; padding: 10px 16px; border: 2px solid #E8E8E8; border-radius: 12px;
+  font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 600;
+  outline: none; transition: border-color 0.2s; background: var(--white);
+}
+.search-input:focus { border-color: var(--yellow); }
+.search-input::placeholder { color: #BBBBBB; }
+
+.situation-card {
+  background: var(--white); border-radius: var(--radius); padding: 16px 20px;
+  margin-bottom: 10px; box-shadow: var(--shadow); cursor: pointer;
+  border-left: 4px solid var(--accent-blue-border); transition: box-shadow 0.2s;
+}
+.situation-card:hover { box-shadow: var(--shadow-hover); }
+.situation-card.open { border-left-color: var(--yellow); }
+.situation-header { display: flex; justify-content: space-between; align-items: center; }
+.situation-num { font-size: 11px; font-weight: 700; color: var(--gray-medium); margin-bottom: 2px; }
+.situation-title { font-size: 14px; font-weight: 800; color: var(--gray-dark); }
+.situation-chevron { font-size: 14px; color: var(--gray-medium); transition: transform 0.25s; flex-shrink: 0; margin-left: 12px; }
+.situation-card.open .situation-chevron { transform: rotate(180deg); }
+.situation-body { display: none; margin-top: 14px; }
+
+.response-item {
+  background: var(--gray-light); border-radius: 10px; padding: 12px 44px 12px 14px;
+  margin: 8px 0; position: relative; font-size: 13.5px; line-height: 1.7;
+}
+.response-tag {
+  display: inline-block; padding: 2px 10px; border-radius: 10px;
+  font-size: 11px; font-weight: 700; margin-bottom: 6px;
+}
+.tag-formal { background: var(--accent-blue); color: #2B6190; }
+.tag-human { background: var(--accent-red); color: #A03030; }
+.tag-proactive { background: var(--accent-green); color: #3A7A3A; }
+.tag-reflective { background: var(--accent-purple); color: #6040B0; }
+
+.resp-copy-btn {
+  position: absolute; top: 10px; right: 10px;
+  background: rgba(255,255,255,0.8); border: 1px solid #D0D0D0;
+  border-radius: 7px; padding: 3px 10px; font-size: 11px; font-weight: 700;
+  color: var(--gray-medium); cursor: pointer; font-family: 'Nunito', sans-serif;
+  transition: all 0.2s ease;
+}
+.resp-copy-btn:hover { background: #fff; color: var(--gray-dark); }
+.resp-copy-btn.copied { background: var(--accent-green); border-color: var(--accent-green-border); color: #3A7A3A; }
+
+/* ── СВОДКА ПРОЦЕДУР ── */
+.proc-list { background: var(--accent-teal); border: 1px solid var(--accent-teal-border); border-radius: 10px; padding: 14px 18px; margin: 12px 0; font-size: 13px; color: #1A5A5A; }
+.proc-list strong { display: block; font-size: 13px; font-weight: 800; margin-bottom: 6px; color: var(--gray-dark); }
+.proc-list ul { padding-left: 18px; }
+.proc-list li { margin: 4px 0; }
+
+/* ── СИТУАЦИИ ПОПОЛНЕНИЙ ── */
+.poplnenie-card {
+  background: var(--white); border-radius: var(--radius); padding: 18px 20px;
+  margin-bottom: 14px; box-shadow: var(--shadow); border-left: 4px solid var(--accent-blue-border);
+}
+.poplnenie-title { font-size: 14px; font-weight: 800; color: var(--gray-dark); margin-bottom: 10px; }
+.poplnenie-card ul { padding-left: 20px; }
+.poplnenie-card li { font-size: 13.5px; margin: 5px 0; line-height: 1.5; }
+.poplnenie-card.rules { border-left-color: var(--yellow); }
+
+@media (max-width: 600px) {
+  .header h1 { font-size: 18px; }
+  .type-selector { flex-direction: column; }
+  .card { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header-wrap">
+  <div class="header">
+    <div class="header-left">
+      <div class="sector-label">Сектор обслуживания</div>
+      <h1>Команда Лизы Ивановой</h1>
+    </div>
+    <div class="header-divider"></div>
+    <div class="header-right">
+      <div class="sector-label">Т-Возврат</div>
+      <div class="right-title">✅ Чек-листы</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav" id="nav">
+    <div class="nav-scroll">
+      <a href="index.html" class="nav-btn nav-home">🏠 Главная</a>
+      <span class="nav-sep"></span>
+      <button class="nav-btn active" data-section="subscriptions">🔔 Подписки</button>
+      <button class="nav-btn" data-section="blockcard">🔒 Блокировка карты</button>
+      <button class="nav-btn" data-section="replenishments">💳 Пополнения</button>
+      <button class="nav-btn" data-section="soft">💬 Реакции на клиента</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ============ ПОДПИСКИ ============ -->
+  <div class="section active" id="subscriptions">
+    <div class="section-title">🔔 Чек-лист по подпискам</div>
+
+    <div class="info">💡 Сначала определи тип подписки — банковская или сторонняя. Дальнейшие шаги зависят от этого.</div>
+
+    <!-- Определение типа -->
+    <div class="card">
+      <div class="card-title">1. Определение типа подписки</div>
+      <div class="checklist-step">
+        <input type="checkbox" id="sub_type_check">
+        <label for="sub_type_check">
+          Определил, банковская или сторонняя подписка
+          <span class="details-toggle" onclick="toggleDetails(event, 'details-sub-type')">▼ как определить</span>
+        </label>
+      </div>
+      <div class="step-details" id="details-sub-type">
+        <strong>Как определить:</strong>
+        <ul>
+          <li>Списания через <strong>Т-Пэй, Apple Pay, Google Pay, App Store, Google Play, Spotify, Netflix</strong> и т.п. — <strong>сторонняя</strong> подписка</li>
+          <li>Списания напрямую с карты по тарифам <strong>Pro, Start, Premium, Иви</strong> и т.п. — <strong>банковская</strong> подписка</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Выбор типа -->
+    <div class="type-selector">
+      <button class="type-btn" id="btn-bank" onclick="selectSubType('bank')">
+        <span class="type-icon">🏦</span>
+        Банковская
+      </button>
+      <button class="type-btn" id="btn-third" onclick="selectSubType('third-party')">
+        <span class="type-icon">📱</span>
+        Сторонняя
+      </button>
+    </div>
+
+    <!-- Банковская подписка -->
+    <div id="bankActions" style="display:none;">
+      <div class="card">
+        <div class="card-title">
+          2. Действия по банковской подписке
+          <button class="card-reset" onclick="resetSection('bankActions')">Сбросить</button>
+        </div>
+
+        <div class="checklist-step">
+          <input type="checkbox" id="bank_services">
+          <label for="bank_services">Проверил раздел «Подписки и сервисы Банка»</label>
+        </div>
+
+        <div class="checklist-step">
+          <input type="checkbox" id="explain_subscription">
+          <label for="explain_subscription">
+            Если клиент спрашивает, откуда подписка — нашёл информацию: кем, когда и в рамках чего подключена
+            <span class="details-toggle" onclick="toggleDetails(event, 'details-explain')">▼ как найти</span>
+          </label>
+        </div>
+        <div class="step-details" id="details-explain">
+          <strong>Как найти информацию о подключении:</strong>
+          <ol>
+            <li>Перейди в раздел <strong>Консультация</strong></li>
+            <li>Открой <strong>История изменений</strong></li>
+            <li>Выбери нужную подписку в списке</li>
+            <li>Перейди в <strong>Основные изменения</strong></li>
+            <li>Прокрути вниз — там будет информация: <strong>дата, инициатор, причина</strong></li>
+            <li>Дай пояснение клиенту только если он спросил</li>
+          </ol>
+        </div>
+
+        <div class="checklist-step">
+          <input type="checkbox" id="disagree_charges">
+          <label for="disagree_charges">
+            Прошёл по процедуре «Не согласен с банковскими списаниями»
+            <span class="details-toggle" onclick="toggleDetails(event, 'details-bank-charge')">▼ шаги процедуры</span>
+          </label>
+        </div>
+        <div class="step-details" id="details-bank-charge">
+          <strong>Шаги процедуры «Не согласен с банковскими списаниями»:</strong>
+          <ol>
+            <li>Открой процедуру: <strong>«Не согласен с банковскими списаниями?»</strong></li>
+            <li>Вопрос клиента связан с банковскими начислениями по тарифу → выбери: <strong>Pro / Иви / Start / Premium / Другое</strong></li>
+            <li>Выбери нужную операцию из списка</li>
+            <li>Убедись, что выбрал все нужные операции</li>
+            <li>Сравни со скриншотами клиента — убедись, что случай <strong>НЕ связан с мошенничеством (фродом)</strong></li>
+            <li>Выбери ветку в процедуре и пройди до конца</li>
+          </ol>
+          <div style="margin-top:8px;" class="warning" style="margin:8px 0 0;">❗ Не пропускай синие плашки сверху в процедуре!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Сторонняя подписка -->
+    <div id="thirdPartyActions" style="display:none;">
+      <div class="card">
+        <div class="card-title">
+          2. Действия по сторонней подписке
+          <button class="card-reset" onclick="resetSection('thirdPartyActions')">Сбросить</button>
+        </div>
+
+        <div class="checklist-step">
+          <input type="checkbox" id="smart_camera_qr">
+          <label for="smart_camera_qr">
+            Проверил процедуру «Умная камера и QR»
+            <span class="details-toggle" onclick="toggleDetails(event, 'details-smart-camera')">▼ шаги процедуры</span>
+          </label>
+        </div>
+        <div class="step-details" id="details-smart-camera">
+          <strong>Шаги:</strong>
+          <ol>
+            <li>Перейди в процедуру: <strong>«Умная камера и QR»</strong></li>
+            <li>Раздел: <strong>Подписки</strong></li>
+            <li>Уточни у клиента: <strong>нужно ли отключить подписку?</strong></li>
+            <li>Если да — помоги отключить</li>
+          </ol>
+        </div>
+
+        <div class="checklist-step">
+          <input type="checkbox" id="refund_process">
+          <label for="refund_process">
+            Прошёл по процедуре «Возврат денег»
+            <span class="details-toggle" onclick="toggleDetails(event, 'details-refund')">▼ шаги процедуры</span>
+          </label>
+        </div>
+        <div class="step-details" id="details-refund">
+          <strong>Шаги процедуры «Возврат денег»:</strong>
+          <ol>
+            <li>Определи: <strong>клиент сам совершал операции?</strong></li>
+            <li><strong>Если ДА:</strong>
+              <ul>
+                <li>Выбери нужную операцию в списке</li>
+                <li>Укажи: <em>списание по подписке</em> или <em>после отмены бронирования</em></li>
+                <li>Если клиент отключил подписку, но деньги списались — инициируй возврат через соответствующую ветку</li>
+              </ul>
+            </li>
+            <li><strong>Если НЕТ (не подключал сам):</strong>
+              <ul>
+                <li>Выбери операцию и действуй далее согласно процедуре</li>
+              </ul>
+            </li>
+          </ol>
+          <div style="margin-top:8px;" class="warning">❗ Не пропускай синие плашки сверху — они содержат важные условия!</div>
+        </div>
+
+        <div class="checklist-step">
+          <input type="checkbox" id="t_pay_consultation">
+          <label for="t_pay_consultation">
+            Прошёл по процедуре «Консультация по Т-Пэй»
+            <span class="details-toggle" onclick="toggleDetails(event, 'details-tpay')">▼ шаги процедуры</span>
+          </label>
+        </div>
+        <div class="step-details" id="details-tpay">
+          <strong>Шаги:</strong>
+          <ol>
+            <li>Открой процедуру: <strong>«Консультация по T-Pay»</strong></li>
+            <li>Ответь <strong>Да</strong> на вопрос о наличии подписок</li>
+            <li>Перейди в раздел: <strong>Подписки с T-Pay</strong></li>
+            <li>Уточни: хочет ли клиент отменить подписку?</li>
+            <li>При необходимости — помоги отключить или направь по инструкции</li>
+          </ol>
+        </div>
+
+        <div class="checklist-step">
+          <input type="checkbox" id="disable_external_subscriptions">
+          <label for="disable_external_subscriptions">
+            Прошёл по процедуре «Отключение подписок на внешних сервисах»
+            <span class="details-toggle" onclick="toggleDetails(event, 'details-external')">▼ шаги процедуры</span>
+          </label>
+        </div>
+        <div class="step-details" id="details-external">
+          <strong>Шаги:</strong>
+          <ol>
+            <li>Открой процедуру: <strong>«Отключение подписок на внешних сервисах»</strong></li>
+            <li>Выбери нужную подписку из списка (Netflix, Spotify, YouTube и т.д.)</li>
+            <li>Система предложит инструкцию по отключению</li>
+            <li>Отправь клиенту пошаговую инструкцию</li>
+          </ol>
+          <div style="margin-top:8px;" class="note">📌 Банк не может отключить стороннюю подписку за клиента — только помочь с инструкцией.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ БЛОКИРОВКА КАРТЫ ============ -->
+  <div class="section" id="blockcard">
+    <div class="section-title">🔒 Чек-лист по блокировке карты</div>
+
+    <!-- Шаг 1 -->
+    <div class="card">
+      <div class="card-title">
+        1. Определить: есть ли мошенничество?
+        <button class="card-reset" onclick="resetSection('blockcard')">Сбросить</button>
+      </div>
+
+      <div style="font-size: 13px; font-weight: 700; color: var(--gray-medium); margin-bottom: 8px;">✅ Признаки мошенничества:</div>
+      <div class="checklist-step">
+        <input type="checkbox" id="fraud1">
+        <label for="fraud1">Клиент не совершал операции, по которым списаны средства</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="fraud2">
+        <label for="fraud2">Операции в незнакомом месте/стране, в нехарактерное время</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="fraud3">
+        <label for="fraud3">Клиент стал жертвой фишинга или звонка от «службы безопасности»</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="fraud4">
+        <label for="fraud4">Передача СМС-кода, пин-кода, данных карты третьим лицам</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="fraud5">
+        <label for="fraud5">Перевод по QR-коду, ссылке или реквизитам после звонка</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="fraud6">
+        <label for="fraud6">Массовые/подозрительные операции (мелкие списания, переводы на неизвестные счета)</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="fraud7">
+        <label for="fraud7">Клиент сам перевёл деньги мошенникам</label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div style="font-size: 13px; font-weight: 700; color: var(--gray-medium); margin-bottom: 8px;">❌ НЕ является мошенничеством:</div>
+      <div class="not-fraud-list">
+        <div class="not-fraud-item"><span>— Клиент сам совершил покупку, но передумал</span></div>
+        <div class="not-fraud-item"><span>— Товар не доставлен (претензия к продавцу)</span></div>
+        <div class="not-fraud-item"><span>— Карта утеряна, но операций не было</span></div>
+        <div class="not-fraud-item"><span>— Ошибка в реквизитах при переводе</span></div>
+      </div>
+    </div>
+
+    <!-- Шаг 2 -->
+    <div class="card">
+      <div class="card-title">2. Процедура «Возврат денег» / «Сообщение о мошенничестве»</div>
+      <div class="checklist-step">
+        <input type="checkbox" id="action1">
+        <label for="action1">Проверил, открыта ли процедура в системе</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="action2">
+        <label for="action2">Выбрано: клиент сам / не сам выполнил операцию</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="action3">
+        <label for="action3">Выбрана нужная операция для оспаривания</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="action4">
+        <label for="action4">Предложена блокировка карты по процедуре «Возврат денег» при списании за подписку</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="action5">
+        <label for="action5">Отработано возражение клиента по отказу от блокировки карты</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="action6">
+        <label for="action6">Предложена заморозка карты</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="action7">
+        <label for="action7">Предложен перевыпуск карты, если операция не мошенническая</label>
+      </div>
+      <div class="warning" style="margin-top: 12px;">
+        ⚠️ При блокировке по мошенничеству — <u>НЕ запрашивать согласие клиента</u>, блокировка выполняется сразу. Если будет задан вопрос на согласие — это ошибка.
+      </div>
+    </div>
+
+    <!-- Шаг 3 -->
+    <div class="card">
+      <div class="card-title">3. Состояние карты: заблокирована или заморожена?</div>
+      <div class="radio-step">
+        <input type="radio" name="card_status" id="card_blocked" onchange="handleCardStatus()">
+        <label for="card_blocked">Карта полностью заблокирована</label>
+      </div>
+      <div class="radio-step">
+        <input type="radio" name="card_status" id="card_frozen" onchange="handleCardStatus()">
+        <label for="card_frozen">Карта заморожена (ограничение операций)</label>
+      </div>
+      <div class="radio-step">
+        <input type="radio" name="card_status" id="card_refusal" onchange="handleCardStatus()">
+        <label for="card_refusal">Клиент отказался от блокировки</label>
+      </div>
+      <div class="radio-sub" id="refusal_details">
+        <div class="checklist-step">
+          <input type="checkbox" id="refusal_reason">
+          <label for="refusal_reason">Причина отказа зафиксирована</label>
+        </div>
+        <div class="checklist-step">
+          <input type="checkbox" id="risk_warning">
+          <label for="risk_warning">Клиент предупреждён о рисках (возможность списания)</label>
+        </div>
+        <div class="note" style="margin-top: 8px;">💡 При фроде — всё равно рекомендовать блокировку, даже если клиент отказывается</div>
+      </div>
+    </div>
+
+    <!-- Шаг 4 -->
+    <div class="card">
+      <div class="card-title">4. Передача клиента на фрод-скилл</div>
+      <div class="info" style="margin-bottom: 12px;">Выполняется при подтверждённом мошенничестве</div>
+      <div class="checklist-step">
+        <input type="checkbox" id="frod1">
+        <label for="frod1">Открыта процедура «Клиент сообщает о мошенничестве» / «Возврат денег»</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="frod2">
+        <label for="frod2">Выбраны шаги: клиент не совершал сам операцию и не знает, что это за операция</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="frod3">
+        <label for="frod3">Карта заблокирована</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="frod4">
+        <label for="frod4">Совершён звонок на фрод</label>
+      </div>
+      <div class="checklist-step">
+        <input type="checkbox" id="frod5">
+        <label for="frod5">Клиенту в чате написана информация: с ним свяжутся в течение 5 минут</label>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ ПОПОЛНЕНИЯ ============ -->
+  <div class="section" id="replenishments">
+    <div class="section-title">💳 Чек-лист по пополнениям</div>
+
+    <div class="poplnenie-card">
+      <div class="poplnenie-title">1. Пополнение неизвестно — клиент не ждал, не знает что за пополнение</div>
+      <ul>
+        <li>Перейти в процедуру: <strong>Платежи и переводы → Пытался или совершил операцию → Поступило неизвестное пополнение</strong> — далее процедура выводит на действия из «Возврат денег»</li>
+        <li>Сообщить клиенту скрипт из процедуры</li>
+        <li>При пополнении <strong>«Клиент сам совершил все операции»</strong> — выбираем всегда <strong>ДА</strong></li>
+        <li><strong>Не нужно переключать на ДК</strong> — данный вопрос обрабатываем сами</li>
+      </ul>
+      <div class="warning" style="margin-top: 10px;">⚠️ Не трансфери — это будет критичной ошибкой.</div>
+    </div>
+
+    <div class="poplnenie-card">
+      <div class="poplnenie-title">2. Пополнение списалось в счёт долга (безакцептное списание)</div>
+      <ul>
+        <li>Это <strong>не ошибка</strong> — списание происходит по закону (например, по решению суда или ФССП)</li>
+        <li>Объяснить клиенту, что средства направлены на погашение задолженности</li>
+        <li><strong>Трансфер на КК, КН, КНП</strong> — для уточнения деталей</li>
+      </ul>
+      <div class="note" style="margin-top: 10px;">📌 Отменить безакцептное списание через банк <strong>нельзя</strong>, если оно законно.</div>
+    </div>
+
+    <div class="poplnenie-card">
+      <div class="poplnenie-title">3. Клиент хочет отменить пополнение (передумал, ошибка в сумме)</div>
+      <ul>
+        <li>Пополнение <strong>нельзя отменить</strong>, если оно уже прошло</li>
+        <li>Если пополнение внутреннее (между своими счетами) — отмена невозможна без согласия получателя</li>
+        <li>Использовать процедуру: <strong>Возврат денег → Пытался или совершил операцию → Не ждал это пополнение</strong></li>
+      </ul>
+      <div class="warning" style="margin-top: 10px;">❗ Исключение: если у клиента есть <strong>СИ (специальная инструкция)</strong> — действуем по ней.</div>
+    </div>
+
+    <div class="poplnenie-card">
+      <div class="poplnenie-title">4. Пополнение не пришло — клиент ожидал, но не поступило</div>
+      <ul>
+        <li>Уточнить: от кого и каким способом должно было прийти пополнение?</li>
+        <li>Открыть процедуру <strong>«Платежи и переводы → Хочет консультацию или совершить операцию»</strong></li>
+        <li>Если не трансферит — переключить через «Переключение обращения» на <strong>ДК / КК / КН / КНП</strong></li>
+      </ul>
+      <div class="warning" style="margin-top: 10px;">⚠️ Не консультируй сам — это будет критичной ошибкой.</div>
+    </div>
+
+    <div class="poplnenie-card">
+      <div class="poplnenie-title">5. Пополнение поступило, но у клиента БАМЛ или Обеспечительные меры</div>
+      <ul>
+        <li>Средства могут быть <strong>заблокированы из-за ограничений по 115-ФЗ</strong> или <strong>автоматически списаны</strong> в счёт долга перед приставами/налоговой согласно 229-ФЗ</li>
+        <li>Объяснить клиенту, что доступ к средствам ограничен</li>
+        <li><strong>Переключить на ДК</strong> — для уточнения статуса мер и дальнейших действий</li>
+      </ul>
+      <div class="warning" style="margin-top: 10px;">❌ Не пытаться снимать наличные или отменять перевод — при БАМЛ / Обеспечительных мерах это не сработает.</div>
+    </div>
+
+    <div class="poplnenie-card rules">
+      <div class="poplnenie-title">📌 Общие правила</div>
+      <ul>
+        <li><strong>Всегда проверять наличие СИ</strong> — действуем по ней в первую очередь</li>
+        <li><strong>Трансфер на ДК</strong> — только при БАМЛ, Обеспечительных мерах, когда обратился получатель по непоступившему пополнению</li>
+        <li>Даже если в процедуре нет явного трансфера — <strong>можно и нужно переключать на ДК</strong>, если ситуация требует</li>
+      </ul>
+      <div class="proc-list" style="margin-top: 12px;">
+        <strong>Используемые процедуры:</strong>
+        <ul>
+          <li>Возврат денег</li>
+          <li>Безакцептное списание → переключение обращения на КК / КН / КНП</li>
+          <li>Платежи и переводы → Пытался или совершил операцию → Поступило неизвестное пополнение</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ РЕАКЦИИ НА КЛИЕНТА (СОФТ) ============ -->
+  <div class="section" id="soft">
+    <div class="section-title">💬 Реакции на клиентские ситуации</div>
+
+    <div class="info" style="margin-bottom: 16px;">Нажми на ситуацию, чтобы увидеть варианты ответов с присоединением. Кнопка «Копировать» скопирует текст в буфер.</div>
+
+    <div class="search-wrap">
+      <input type="text" class="search-input" id="soft-search" placeholder="🔍 Поиск по ситуации: сроки, тариф, качество, обещали..." oninput="filterSituations()">
+    </div>
+
+    <div id="situations-list">
+
+      <div class="situation-card" onclick="toggleSituation(this)">
+        <div class="situation-header">
+          <div>
+            <div class="situation-num">Ситуация 1</div>
+            <div class="situation-title">«Меня не устраивают сроки»</div>
+          </div>
+          <span class="situation-chevron">▼</span>
+        </div>
+        <div class="situation-body">
+          <div class="response-item">
+            <span class="response-tag tag-formal">🏛 Формальный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Понимаю, что ожидание — это всегда напряжённо. Спасибо, что сообщили — мы обязательно пересмотрим сроки и дадим вам чёткий прогноз.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-human">💛 Человечный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Да, я понимаю — когда ждёшь результат, каждый день имеет значение. Давайте вместе посмотрим, как мы можем ускорить процесс.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-proactive">⚡ Проактивный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Вы правы — сроки важны. Я разделяю полностью ваши эмоции и хочу вам помочь, поэтому со своей стороны попросил коллег рассмотреть в приоритете ваше обращение.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-reflective">🔄 Саморефлексия</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Извините, что не уложились в ожидания. Это наша зона роста, и я понимаю, как для вас важно, чтобы сроки соблюдались. Поверьте, мы не преследуем мысли специально замедлить решение, коллеги уже работают над вашим обращением. Со своей стороны передал, чтобы взяли в приоритете в работу.
+          </div>
+        </div>
+      </div>
+
+      <div class="situation-card" onclick="toggleSituation(this)">
+        <div class="situation-header">
+          <div>
+            <div class="situation-num">Ситуация 2</div>
+            <div class="situation-title">«Я ничего не оформлял / не подключал»</div>
+          </div>
+          <span class="situation-chevron">▼</span>
+        </div>
+        <div class="situation-body">
+          <div class="response-item">
+            <span class="response-tag tag-formal">🏛 Формальный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Понимаю ваши эмоции по поводу списаний по подписке/услуге. Я понимаю, что они были неожиданными — давайте вместе посмотрим информацию.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-human">💛 Человечный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Да, я чувствую, что списания по тарифу/подписке/услуге вызывают у вас напряжение. Я здесь чтобы помочь вам разобраться в данном вопросе.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-proactive">⚡ Проактивный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Понимаю вашу позицию. Давайте разберёмся вместе, почему произошли списания по тарифу/за услугу/за подписку.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-reflective">🔄 Саморефлексия</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Честно? Иногда и мне кажется, что списания по тарифу неожиданные. При этом если разобраться, то всё оказывается верным. Давайте я вам помогу?
+          </div>
+        </div>
+      </div>
+
+      <div class="situation-card" onclick="toggleSituation(this)">
+        <div class="situation-header">
+          <div>
+            <div class="situation-num">Ситуация 3</div>
+            <div class="situation-title">«Я уже обращался, но проблема не решена»</div>
+          </div>
+          <span class="situation-chevron">▼</span>
+        </div>
+        <div class="situation-body">
+          <div class="response-item">
+            <span class="response-tag tag-formal">🏛 Формальный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Искренне извиняюсь — повторное обращение это сигнал, что мы где-то подвели. Я беру ваш запрос в личную работу.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-human">💛 Человечный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Понимаю, как это может вызвать негативные эмоции — снова писать, снова объяснять. Спасибо, что не ушли молча. Сейчас постараемся всё решить.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-proactive">⚡ Проактивный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Вы правы — ситуация неприемлема. Я передал информацию в профильный отдел, чтобы коллеги всё проверили.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-reflective">🔄 Саморефлексия</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Мы явно не справились с коммуникацией или выполнением. Это на нас не похоже. Сейчас всё исправим — и постараемся вернуть ваше доверие.
+          </div>
+        </div>
+      </div>
+
+      <div class="situation-card" onclick="toggleSituation(this)">
+        <div class="situation-header">
+          <div>
+            <div class="situation-num">Ситуация 4</div>
+            <div class="situation-title">«Я хочу расторгнуть договор»</div>
+          </div>
+          <span class="situation-chevron">▼</span>
+        </div>
+        <div class="situation-body">
+          <div class="response-item">
+            <span class="response-tag tag-formal">🏛 Формальный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Спасибо, что сообщили. Я понимаю ваше решение и уважаю его. Прежде чем оформить — давайте уточним детали.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-human">💛 Человечный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Мне искренне жаль, что вы приняли такое решение. Мы ценим вас как клиента и хотим понять, что пошло не так.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-proactive">⚡ Проактивный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Понимаю ваши эмоции и мне жаль, что было принято данное решение. Подскажите, пожалуйста, может я могу как-то повлиять на решение и помочь вам?
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-reflective">🔄 Саморефлексия</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Спасибо за честность. Пожалуйста, поделитесь — что стало ключевой причиной? Это поможет нам стать лучше.
+          </div>
+        </div>
+      </div>
+
+      <div class="situation-card" onclick="toggleSituation(this)">
+        <div class="situation-header">
+          <div>
+            <div class="situation-num">Ситуация 5</div>
+            <div class="situation-title">«Мне не нравится качество работы»</div>
+          </div>
+          <span class="situation-chevron">▼</span>
+        </div>
+        <div class="situation-body">
+          <div class="response-item">
+            <span class="response-tag tag-formal">🏛 Формальный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Спасибо, что сообщили. Для нас крайне важна обратная связь от клиентов. Я здесь чтобы зафиксировать её, подскажите, пожалуйста, что пошло не так?
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-human">💛 Человечный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Понимаю, что это не тот сервис, который вы ожидали. Мне искренне жаль, что так получилось. Подскажите, может я могу исправить ситуацию?
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-proactive">⚡ Проактивный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Качество — наш приоритет. Спасибо, что поделились обратной связью — она очень важна. Мы уже начинаем исправлять ситуацию.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-reflective">🔄 Саморефлексия</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Вы правы — если результат не соответствует ожиданиям, это наша ответственность. Сейчас всё пересмотрим.
+          </div>
+        </div>
+      </div>
+
+      <div class="situation-card" onclick="toggleSituation(this)">
+        <div class="situation-header">
+          <div>
+            <div class="situation-num">Ситуация 6</div>
+            <div class="situation-title">«Вы не отвечаете на сообщения»</div>
+          </div>
+          <span class="situation-chevron">▼</span>
+        </div>
+        <div class="situation-body">
+          <div class="response-item">
+            <span class="response-tag tag-formal">🏛 Формальный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Приносим извинения за задержку. Мы работаем над скоростью решений и ценим ваше терпение.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-human">💛 Человечный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Понимаю, что ожидание может вызвать негативные эмоции. Это неприемлемо, и я здесь чтобы помочь вам. Приношу извинения за ожидание.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-proactive">⚡ Проактивный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Приношу извинения за ожидание. Вы правы — мы должны отвечать быстрее, и я искренне извиняюсь за неудобства. Сейчас помогу в решении вашего вопроса.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-reflective">🔄 Саморефлексия</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Ой… Мы явно провалили экзамен на «быстрый ответ». Извините! Теперь я рядом и отвечу на всё — честно-честно.
+          </div>
+        </div>
+      </div>
+
+      <div class="situation-card" onclick="toggleSituation(this)">
+        <div class="situation-header">
+          <div>
+            <div class="situation-num">Ситуация 7</div>
+            <div class="situation-title">«Я передумал(а), мне больше не нужно»</div>
+          </div>
+          <span class="situation-chevron">▼</span>
+        </div>
+        <div class="situation-body">
+          <div class="response-item">
+            <span class="response-tag tag-formal">🏛 Формальный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Понимаю — планы меняются. Спасибо, что сообщили. Если вдруг понадобимся — мы здесь.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-human">💛 Человечный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Бывает, что обстоятельства складываются иначе. Спасибо за доверие, хоть и кратковременное. Буду рад видеть вас снова.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-proactive">⚡ Проактивный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Спасибо за честность. Если в будущем понадобится помощь — обращайтесь, сохраним вашу историю.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-reflective">🔄 Саморефлексия</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Поделитесь, если не сложно — что повлияло на решение? Это поможет нам стать лучше.
+          </div>
+        </div>
+      </div>
+
+      <div class="situation-card" onclick="toggleSituation(this)">
+        <div class="situation-header">
+          <div>
+            <div class="situation-num">Ситуация 8</div>
+            <div class="situation-title">«Вы обещали, но не сделали»</div>
+          </div>
+          <span class="situation-chevron">▼</span>
+        </div>
+        <div class="situation-body">
+          <div class="response-item">
+            <span class="response-tag tag-formal">🏛 Формальный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Спасибо, что напомнили, приносим извинения, что так получилось. Мы постараемся, чтобы таких ситуаций больше не возникало, сейчас посмотрю, что мы можем для вас сделать.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-human">💛 Человечный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Простите за сложившуюся ситуацию. Я лично прослежу, чтобы всё было сделано в ближайшее время, и попрошу коллег как можно скорее вам ответить.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-proactive">⚡ Проактивный</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Вы абсолютно правы — если мы дали слово и не сдержали, это недопустимо. Искренне извиняемся. Сейчас исправим.
+          </div>
+          <div class="response-item">
+            <span class="response-tag tag-reflective">🔄 Саморефлексия</span>
+            <button class="resp-copy-btn" onclick="copyResp(event, this)">Копировать</button>
+            Это наша ошибка, и я прошу прощения за это. Мы подвели вас, и сейчас всё сделаем, чтобы восстановить доверие.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /situations-list -->
+  </div>
+
+</div><!-- /container -->
+
+<script>
+/* ── НАВИГАЦИЯ ── */
+document.querySelectorAll('.nav-btn[data-section]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(btn.dataset.section).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+/* ── ДЕТАЛИ ── */
+function toggleDetails(event, id) {
+  event.stopPropagation();
+  const el = document.getElementById(id);
+  const btn = event.target;
+  if (el.style.display === 'block') {
+    el.style.display = 'none';
+    btn.textContent = btn.textContent.replace('▲', '▼');
+  } else {
+    el.style.display = 'block';
+    btn.textContent = btn.textContent.replace('▼', '▲');
+  }
+}
+
+/* ── ТИП ПОДПИСКИ ── */
+function selectSubType(type) {
+  document.getElementById('bankActions').style.display = type === 'bank' ? 'block' : 'none';
+  document.getElementById('thirdPartyActions').style.display = type === 'third-party' ? 'block' : 'none';
+  document.getElementById('btn-bank').classList.toggle('active', type === 'bank');
+  document.getElementById('btn-third').classList.toggle('active', type === 'third-party');
+}
+
+/* ── СТАТУС КАРТЫ (радио) ── */
+function handleCardStatus() {
+  const refusal = document.getElementById('card_refusal').checked;
+  document.getElementById('refusal_details').classList.toggle('visible', refusal);
+}
+
+/* ── СБРОС СЕКЦИИ ── */
+function resetSection(sectionId) {
+  const section = document.getElementById(sectionId);
+  section.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+  section.querySelectorAll('input[type="radio"]').forEach(rb => rb.checked = false);
+  document.querySelectorAll('.radio-sub').forEach(s => s.classList.remove('visible'));
+}
+
+/* ── СИТУАЦИИ (раскрытие) ── */
+function toggleSituation(card) {
+  const body = card.querySelector('.situation-body');
+  const isOpen = card.classList.contains('open');
+  card.classList.toggle('open', !isOpen);
+  body.style.display = isOpen ? 'none' : 'block';
+}
+
+/* ── ПОИСК ── */
+function filterSituations() {
+  const q = document.getElementById('soft-search').value.toLowerCase();
+  document.querySelectorAll('.situation-card').forEach(card => {
+    card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+/* ── КОПИРОВАНИЕ (реакции) ── */
+function copyResp(event, btn) {
+  event.stopPropagation();
+  const item = btn.closest('.response-item');
+  const clone = item.cloneNode(true);
+  clone.querySelectorAll('.response-tag, .resp-copy-btn').forEach(el => el.remove());
+  const text = clone.textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Скопировано';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Копировать';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>
