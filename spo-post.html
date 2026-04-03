@@ -41,44 +41,7 @@ body {
   min-height: 100vh;
 }
 
-/* ── HEADER ── */
-.header-wrap {
-  max-width: 900px;
-  margin: 36px auto 0;
-  padding: 0 20px;
-}
 
-.header {
-  background: var(--yellow);
-  border-radius: 18px;
-  padding: 20px 32px;
-  display: flex;
-  align-items: center;
-  height: 80px;
-  box-shadow: 0 4px 20px rgba(255, 221, 45, 0.35);
-}
-
-.header-left { flex: 1; }
-.header-divider {
-  width: 1px; height: 40px;
-  background: rgba(0,0,0,0.15);
-  margin: 0 32px; flex-shrink: 0;
-}
-.header-right { text-align: right; }
-
-.header .sector-label {
-  font-size: 11px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 2px;
-  color: var(--gray-medium); margin-bottom: 2px;
-}
-.header h1 {
-  font-size: 22px; font-weight: 800;
-  color: var(--gray-dark); letter-spacing: -0.5px;
-}
-.header .right-title {
-  font-size: 16px; font-weight: 800;
-  color: var(--gray-dark); letter-spacing: -0.3px;
-}
 
 /* ── NAV ── */
 .nav-wrap {
@@ -231,19 +194,9 @@ body {
 </head>
 <body>
 
-<div class="header-wrap">
-  <div class="header">
-    <div class="header-left">
-      <div class="sector-label">Сектор обслуживания</div>
-      <h1>Команда Лизы Ивановой</h1>
-    </div>
-    <div class="header-divider"></div>
-    <div class="header-right">
-      <div class="sector-label">Т-Возврат</div>
-      <div class="right-title">📊 СПО и Поствызов</div>
-    </div>
-  </div>
-</div>
+<div id="site-header" data-title="📊 СПО и Поствызов"></div>
+<script src="header.js"></script>
+
 
 <div class="nav-wrap">
   <div class="nav" id="nav">
